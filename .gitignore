@@ -1,0 +1,15 @@
+# Only the live site goes to GitHub — keep working files on this PC
+_backup*/
+assets/_originals/
+assets/_unused/
+cv/
+assets/2.jpg
+assets/video/COMFORTZONE.mp4
+assets/video/EC4SDF .mp4
+assets/video/كواليس المبدع الرقمي.mp4
+Thumbs.db
+desktop.ini
+.DS_Store
+assets/1.jpg
+assets/3.jpg
+assets/honor.jpg
