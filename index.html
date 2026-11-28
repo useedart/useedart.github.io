@@ -9,6 +9,7 @@
   <meta name="author" content="Youssef Elsayed">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#0c0e0e">
+  <script>try{if(localStorage.getItem("useed-theme")==="light")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
   <link rel="canonical" href="https://useedart.github.io/">
   <link rel="alternate" hreflang="en" href="https://useedart.github.io/">
   <link rel="alternate" hreflang="ar" href="https://useedart.github.io/?lang=ar">
@@ -36,7 +37,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261126d">
+  <link rel="stylesheet" href="css/style.css?v=20261128a">
   <!-- الأيقونات بتتحمّل بشكل غير معطِّل للرسم -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
@@ -92,6 +93,9 @@
       </nav>
 
       <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" data-i18n-aria="theme.toLight">
+          <i class="fa-solid fa-sun t-sun" aria-hidden="true"></i><i class="fa-solid fa-moon t-moon" aria-hidden="true"></i>
+        </button>
         <button class="lang-toggle" id="langToggle" aria-label="Switch language">
           <span id="langLabel">ع</span>
         </button>
@@ -138,7 +142,7 @@
             <h1 data-i18n="hero.title">One-man crew</h1>
             <p class="hero-sub" data-i18n="hero.sub">Camera, edit, sound — one person. Five years with the Middle East's biggest creators.</p>
             <div class="hero-actions">
-              <button class="btn btn-red btn-lg" data-video="kLNikGYOT5E">
+              <button class="btn btn-red btn-lg" type="button" data-intro="assets/video/useed-reel.mp4">
                 <span data-i18n="hero.cta">Watch the showreel</span>
                 <i class="fa-solid fa-play" aria-hidden="true"></i>
               </button>
@@ -198,6 +202,13 @@
           </div>
 
           <aside class="about-side reveal">
+            <button class="intro-card" type="button" data-intro="assets/video/useed-reel.mp4" aria-label="Play: Meet Useed in 60 seconds" data-i18n-aria="intro.aria">
+              <img src="assets/img/stories/useed-reel.jpg" alt="" loading="lazy" width="562" height="1000">
+              <span class="intro-shade" aria-hidden="true"></span>
+              <span class="intro-time" aria-hidden="true"><i class="fa-solid fa-play"></i> 1:03</span>
+              <span class="intro-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+              <span class="intro-txt"><span class="intro-kicker" data-i18n="intro.kicker">Meet Useed</span><strong data-i18n="intro.title">Who I am &amp; what I do, in 60 seconds</strong></span>
+            </button>
             <div class="stat-grid">
               <div class="stat"><span class="stat-num" data-count="5" data-suffix="+">5+</span><span class="stat-label" data-i18n="about.statL1">Years of experience</span></div>
               <div class="stat"><span class="stat-num" data-count="300" data-suffix="M+">300M+</span><span class="stat-label" data-i18n="about.statL2">Total views</span></div>
@@ -327,9 +338,33 @@
 
         </div>
 
-        <h3 class="sub-head work-sub-head reveal" data-i18n="work.reelsTitle">Reels</h3>
-        <div class="card-grid work-grid work-grid-reels">
-          <article class="card work-card reveal">
+        <div class="reels-block reveal">
+          <div class="reels-intro">
+            <h3 class="reels-title" data-i18n="work.reelsTitle">Reels</h3>
+            <p class="reels-stat"><strong>300M+</strong> <span data-i18n="work.moreTxt">views across everything I've shot and edited.</span></p>
+            <p class="reels-desc" data-i18n="tt.desc">Short-form for brands and my own channels — hooks, pacing and captions built to stop the scroll.</p>
+            <div class="reel-nav">
+              <button class="reel-btn" type="button" id="reelPrev" aria-label="Previous reels" data-i18n-aria="tt.prev"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <span class="reel-count" id="reelCount" aria-live="polite">1 / 3</span>
+              <button class="reel-btn" type="button" id="reelNext" aria-label="More reels" data-i18n-aria="tt.next"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <a class="reels-link" href="https://www.tiktok.com/@iuseedx" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> <span data-i18n="tt.all">All reels on TikTok</span></a>
+          </div>
+          <div class="reel-slider">
+          <div class="reel-track" id="reelTrack">
+            <article class="card work-card reel-card">
+            <button class="card-media tt-media" type="button" data-tiktok="7583373099509304584" aria-label="Play TikTok reel">
+              <span class="tt-fallback" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+              <iframe class="tt-poster" data-src="https://www.tiktok.com/player/v1/7583373099509304584?controls=0&amp;autoplay=0&amp;loop=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0" title="TikTok reel preview" tabindex="-1" aria-hidden="true"></iframe>
+              <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Reel</span><span>Useed</span></div>
+              <h3 class="card-title" data-i18n="tt.t4">The game banned worldwide — the truth about Manhunt 2</h3>
+              <div class="card-foot"><span>TikTok</span><a class="tt-open" href="https://www.tiktok.com/@iuseedx/video/7583373099509304584" target="_blank" rel="noopener" data-i18n="tt.open">Open on TikTok</a></div>
+            </div>
+          </article>
+          <article class="card work-card reel-card">
             <button class="card-media" data-video="xpYQL_kG8Y8" aria-label="Play short video">
               <img src="assets/img/thumbs/short-1.jpg" alt="The Luck Challenge" loading="lazy" width="1000" height="563">
               <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
@@ -340,19 +375,19 @@
               <div class="card-foot"><span>TikTok</span><span>2025</span></div>
             </div>
           </article>
-
-          <article class="card work-card reveal">
-            <button class="card-media" data-video="zJa5YlXm4uw" aria-label="Play short video">
-              <img src="assets/img/thumbs/short-s1.jpg" alt="Water Bottle Challenge" loading="lazy" width="1000" height="563">
+          <article class="card work-card reel-card">
+            <button class="card-media tt-media" type="button" data-tiktok="7559594860278205703" aria-label="Play TikTok reel">
+              <span class="tt-fallback" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+              <iframe class="tt-poster" data-src="https://www.tiktok.com/player/v1/7559594860278205703?controls=0&amp;autoplay=0&amp;loop=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0" title="TikTok reel preview" tabindex="-1" aria-hidden="true"></iframe>
               <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
             </button>
             <div class="card-body">
-              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Short-form</span><span>Useed</span></div>
-              <h3 class="card-title" data-i18n="shorts.t2">Water Bottle Challenge with Shamma 😂</h3>
-              <div class="card-foot"><span>YouTube</span><span>2025</span></div>
+              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Reel</span><span>Useed</span></div>
+              <h3 class="card-title" data-i18n="tt.t1">Threatened by cartels at his own concert — the Chalino Sánchez story</h3>
+              <div class="card-foot"><span>TikTok</span><a class="tt-open" href="https://www.tiktok.com/@iuseedx/video/7559594860278205703" target="_blank" rel="noopener" data-i18n="tt.open">Open on TikTok</a></div>
             </div>
           </article>
-          <article class="card work-card reveal">
+          <article class="card work-card reel-card">
             <button class="card-media" data-story data-src="assets/video/burgerking-ad.mp4" data-poster="assets/img/stories/burgerking-ad.jpg" aria-label="Play Burger King ad">
               <img src="assets/img/stories/burgerking-ad.jpg" alt="Burger King ad" loading="lazy" width="562" height="1000">
               <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
@@ -363,11 +398,43 @@
               <div class="card-foot"><span>Campaign</span><span>2025</span></div>
             </div>
           </article>
-          <a class="more-card reveal" href="https://www.youtube.com/@Useedx" target="_blank" rel="noopener">
-            <span class="mc-num">300M+</span>
-            <span class="mc-txt" data-i18n="work.moreTxt">views across everything I've shot and edited.</span>
-            <span class="mc-go"><span data-i18n="work.all">All work on YouTube</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </a>
+          <article class="card work-card reel-card">
+            <button class="card-media tt-media" type="button" data-tiktok="7483957034438659336" aria-label="Play TikTok reel">
+              <span class="tt-fallback" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+              <iframe class="tt-poster" data-src="https://www.tiktok.com/player/v1/7483957034438659336?controls=0&amp;autoplay=0&amp;loop=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0" title="TikTok reel preview" tabindex="-1" aria-hidden="true"></iframe>
+              <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Reel</span><span>Useed</span></div>
+              <h3 class="card-title" data-i18n="tt.t3">Messi in danger! 😰</h3>
+              <div class="card-foot"><span>TikTok</span><a class="tt-open" href="https://www.tiktok.com/@iuseedx/video/7483957034438659336" target="_blank" rel="noopener" data-i18n="tt.open">Open on TikTok</a></div>
+            </div>
+          </article>
+          <article class="card work-card reel-card">
+            <button class="card-media tt-media" type="button" data-tiktok="7616429267651529992" aria-label="Play TikTok reel">
+              <span class="tt-fallback" aria-hidden="true"><i class="fa-brands fa-tiktok"></i></span>
+              <iframe class="tt-poster" data-src="https://www.tiktok.com/player/v1/7616429267651529992?controls=0&amp;autoplay=0&amp;loop=0&amp;music_info=0&amp;description=0&amp;rel=0&amp;native_context_menu=0" title="TikTok reel preview" tabindex="-1" aria-hidden="true"></iframe>
+              <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Reel</span><span>Useed</span></div>
+              <h3 class="card-title" data-i18n="tt.t2">The secret behind the Ramadan lantern story</h3>
+              <div class="card-foot"><span>TikTok</span><a class="tt-open" href="https://www.tiktok.com/@iuseedx/video/7616429267651529992" target="_blank" rel="noopener" data-i18n="tt.open">Open on TikTok</a></div>
+            </div>
+          </article>
+          <article class="card work-card reel-card">
+            <button class="card-media" data-video="zJa5YlXm4uw" aria-label="Play short video">
+              <img src="assets/img/thumbs/short-s1.jpg" alt="Water Bottle Challenge" loading="lazy" width="1000" height="563">
+              <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span>
+            </button>
+            <div class="card-body">
+              <div class="card-meta"><span class="tag" data-i18n="work.shortLabel">Short-form</span><span>Useed</span></div>
+              <h3 class="card-title" data-i18n="shorts.t2">Water Bottle Challenge with Shamma 😂</h3>
+              <div class="card-foot"><span>YouTube</span><span>2025</span></div>
+            </div>
+          </article>
+          </div>
+          </div>
         </div>
 
         <div class="bts reveal" id="stories">
@@ -478,37 +545,65 @@
           <h2 data-i18n="feedback.title">In their words</h2>
         </div>
         <p class="section-sub reveal" data-i18n="feedback.desc">Real reactions, shared with permission.</p>
-        <div class="fb-row">
-          <button class="fb-tile reveal fb-feat" type="button" data-video="7x-UpE_FesQ" aria-label="Play Aboflah reaction">
+        <div class="fb-slider reveal">
+        <div class="fb-row" id="fbTrack">
+          <button class="fb-tile fb-feat" type="button" data-video="7x-UpE_FesQ" aria-label="Play Aboflah reaction">
             <img src="assets/img/thumbs/aboflah.jpg" alt="Aboflah live reaction" loading="lazy" width="1000" height="563">
             <span class="fb-shade" aria-hidden="true"></span>
             <span class="fb-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
             <span class="fb-txt"><span class="badge-red" data-i18n="fb.featured">Featured</span><strong data-i18n="fb.feat.title">Aboflah — live reaction to my edit</strong><span data-i18n="fb.featuredNote">The biggest creator in the Middle East</span></span>
           </button>
-          <button class="fb-tile reveal" type="button" data-video="sVCJQrGBZoo" aria-label="Play Dyler feedback">
+          <button class="fb-tile" type="button" data-video="sVCJQrGBZoo" aria-label="Play Dyler feedback">
             <img src="assets/img/thumbs/dyler-ar.jpg" alt="Dyler feedback" loading="lazy" width="1000" height="563">
             <span class="fb-shade" aria-hidden="true"></span>
             <span class="fb-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-            <span class="fb-txt"><strong data-i18n="fb.m1t">Dyler — Live reaction to the edit</strong><span data-i18n="fb.m1s">Recorded live from his Twitch stream</span></span>
+            <span class="fb-txt"><span class="fb-kind" data-i18n="fbk.video">Video reaction</span><strong data-i18n="fb.m1t">Dyler — Live reaction to the edit</strong><span data-i18n="fb.m1s">Recorded live from his Twitch stream</span></span>
           </button>
-          <button class="fb-tile reveal" type="button" data-video="tArJNnVkNLk" aria-label="Play Dyler feedback Arabic">
+          <button class="fb-tile" type="button" data-video="tArJNnVkNLk" aria-label="Play Dyler feedback Arabic">
             <img src="assets/img/thumbs/dyler-en.jpg" alt="Dyler feedback Arabic" loading="lazy" width="1000" height="563">
             <span class="fb-shade" aria-hidden="true"></span>
             <span class="fb-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-            <span class="fb-txt"><strong data-i18n="fb.m2t">Dyler — Feedback (Arabic)</strong><span data-i18n="fb.m2s">Arabic version</span></span>
+            <span class="fb-txt"><span class="fb-kind" data-i18n="fbk.video">Video reaction</span><strong data-i18n="fb.m2t">Dyler — Feedback (Arabic)</strong><span data-i18n="fb.m2s">Arabic version</span></span>
           </button>
-          <button class="fb-tile reveal" type="button" data-video="ORWSqI09WTA" aria-label="Play AG feedback">
+          <button class="fb-tile" type="button" data-video="ORWSqI09WTA" aria-label="Play AG feedback">
             <img src="assets/img/thumbs/ag.jpg" alt="AG feedback" loading="lazy" width="1000" height="563">
             <span class="fb-shade" aria-hidden="true"></span>
             <span class="fb-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-            <span class="fb-txt"><strong data-i18n="fb.m4t">AG l عبدالله — Feedback</strong><span data-i18n="fb.m4s">YouTuber · +129K Subscribers</span></span>
+            <span class="fb-txt"><span class="fb-kind" data-i18n="fbk.video">Video reaction</span><strong data-i18n="fb.m4t">AG l عبدالله — Feedback</strong><span data-i18n="fb.m4s">YouTuber · +129K Subscribers</span></span>
           </button>
-          <button class="fb-tile reveal" type="button" data-video="3TK1je_Dqlo" aria-label="Play Aqari Alyoum honoring video">
+          <button class="fb-tile" type="button" data-video="3TK1je_Dqlo" aria-label="Play Aqari Alyoum honoring video">
             <img src="assets/img/thumbs/aqari-honor.jpg" alt="Aqari Alyoum honoring Youssef Elsayed" loading="lazy" width="1000" height="563">
             <span class="fb-shade" aria-hidden="true"></span>
             <span class="fb-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-            <span class="fb-txt"><strong data-i18n="fb.m5t">Aqari Alyoum — honoured at the ceremony</strong><span data-i18n="fb.m5s">In-house videographer &amp; editor</span></span>
+            <span class="fb-txt"><span class="fb-kind" data-i18n="fbk.video">Video reaction</span><strong data-i18n="fb.m5t">Aqari Alyoum — honoured at the ceremony</strong><span data-i18n="fb.m5s">In-house videographer &amp; editor</span></span>
           </button>
+        </div>
+        </div>
+        <div class="fbq-grid reveal">
+          <a class="fbq-card" href="assets/img/feedback/poster-banaat-fc.jpg" data-lightbox="fb-posters" aria-label="Banaat FC — client message">
+            <span class="fbq-thumb"><img src="assets/img/feedback/poster-banaat-fc-sm.jpg" alt="" loading="lazy" width="480" height="596"><span class="fbq-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+            <span class="fbq-body">
+              <span class="fb-kind" data-i18n="fbk.msg">Client message</span>
+              <span class="fbq-quote" data-i18n="fbq.banaatQ">“I looooove ittt 🤣”</span>
+              <span class="fbq-who"><strong>Banaat FC</strong><span data-i18n="fbq.banaatRole">Founder · Women’s football club</span></span>
+            </span>
+          </a>
+          <a class="fbq-card" href="assets/img/feedback/poster-rahaf-alqahtani.jpg" data-lightbox="fb-posters" aria-label="Rahaf Alqahtani — client message">
+            <span class="fbq-thumb"><img src="assets/img/feedback/poster-rahaf-alqahtani-sm.jpg" alt="" loading="lazy" width="480" height="596"><span class="fbq-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+            <span class="fbq-body">
+              <span class="fb-kind" data-i18n="fbk.msg">Client message</span>
+              <span class="fbq-quote" data-i18n="fbq.rahafQ">“Amazing — a million times better than what I made.”</span>
+              <span class="fbq-who"><strong>Rahaf Alqahtani</strong><span data-i18n="fbp.rahaf">Creator · 6M followers</span></span>
+            </span>
+          </a>
+          <a class="fbq-card" href="assets/img/feedback/poster-moskoo.jpg" data-lightbox="fb-posters" aria-label="Moskoo | عبدالله — client message">
+            <span class="fbq-thumb"><img src="assets/img/feedback/poster-moskoo-sm.jpg" alt="" loading="lazy" width="480" height="596"><span class="fbq-zoom" aria-hidden="true"><i class="fa-solid fa-expand"></i></span></span>
+            <span class="fbq-body">
+              <span class="fb-kind" data-i18n="fbk.msg">Client message</span>
+              <span class="fbq-quote" data-i18n="fbq.moskooQ">“The Best ❤️”</span>
+              <span class="fbq-who"><strong>Moskoo | عبدالله</strong><span data-i18n="fbp.moskoo">YouTuber · 1.86M subscribers</span></span>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -696,7 +791,6 @@
           </div>
           <ul class="cta-facts" id="travel">
             <li><i class="fa-solid fa-plane" aria-hidden="true"></i><span data-i18n="travel.c1">Ready to travel, full kit included</span></li>
-            <li><i class="fa-solid fa-passport" aria-hidden="true"></i><span data-i18n="travel.c2">Passport ready</span></li>
             <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="contact.meta">Military service completed</span></li>
             <li><i class="fa-solid fa-laptop" aria-hidden="true"></i><span data-i18n="travel.c3">Remote editing, any time zone</span></li>
           </ul>
@@ -830,7 +924,7 @@
     </a>
   </div>
 
-  <script src="js/i18n.js?v=20261126d"></script>
-  <script src="js/main.js?v=20261126d"></script>
+  <script src="js/i18n.js?v=20261128a"></script>
+  <script src="js/main.js?v=20261128a"></script>
 </body>
 </html>

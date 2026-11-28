@@ -183,6 +183,85 @@
   if (vmodalClose) vmodalClose.addEventListener("click", closeVideo);
   if (vmodalBackdrop) vmodalBackdrop.addEventListener("click", closeVideo);
 
+  /* ---------- TikTok reels: lazy posters + vertical modal ---------- */
+  const vmodalBox = vmodal ? vmodal.querySelector(".vmodal-box") : null;
+  function openTikTok(id) {
+    if (!vmodal || !vmodalFrame || !id) return;
+    if (vmodalBox) vmodalBox.classList.add("is-vertical");
+    vmodalFrame.innerHTML =
+      '<iframe src="https://www.tiktok.com/player/v1/' + id +
+      '?autoplay=1&music_info=0&description=0&rel=0&native_context_menu=0" title="TikTok video player" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+    vmodal.classList.add("open");
+    vmodal.setAttribute("aria-hidden", "false");
+    trapOpen(vmodal);
+    lockScroll();
+  }
+  $$("[data-tiktok]").forEach(el => {
+    el.addEventListener("click", e => { e.preventDefault(); openTikTok(el.dataset.tiktok); });
+  });
+  const resetVertical = () => { if (vmodalBox) setTimeout(() => vmodalBox.classList.remove("is-vertical"), 0); };
+  if (vmodalClose) vmodalClose.addEventListener("click", resetVertical);
+  if (vmodalBackdrop) vmodalBackdrop.addEventListener("click", resetVertical);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") resetVertical(); });
+  // intro reel (self-hosted vertical video)
+  $$("[data-intro]").forEach(el => {
+    el.addEventListener("click", e => {
+      e.preventDefault();
+      if (!vmodal || !vmodalFrame) return;
+      if (vmodalBox) vmodalBox.classList.add("is-vertical");
+      vmodalFrame.innerHTML = '<video src="' + el.dataset.intro + '" poster="assets/img/stories/useed-reel.jpg" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>';
+      vmodal.classList.add("open");
+      vmodal.setAttribute("aria-hidden", "false");
+      trapOpen(vmodal);
+      lockScroll();
+    });
+  });
+  // load TikTok poster iframes only when they come near the screen
+  const ttPosters = $$(".tt-poster[data-src]");
+  const loadPoster = f => { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute("data-src"); f.addEventListener("load", () => f.classList.add("is-on"), { once: true }); } };
+  if ("IntersectionObserver" in window) {
+    const pio = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { loadPoster(en.target); pio.unobserve(en.target); } });
+    }, { rootMargin: "300px 600px" });
+    ttPosters.forEach(f => pio.observe(f));
+  } else ttPosters.forEach(loadPoster);
+
+  /* ---------- Sliders (reels + feedback) ---------- */
+  function initSlider(trackId, prevId, nextId, countId) {
+    const track = $(trackId), prev = $(prevId), next = $(nextId), count = $(countId);
+    if (!track) return;
+    const rtl = () => document.documentElement.dir === "rtl";
+    const pos = () => Math.abs(track.scrollLeft);
+    const max = () => track.scrollWidth - track.clientWidth;
+    const step = () => {
+      const kids = [...track.children];
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const w = kids.length > 1 ? kids[kids.length - 1].getBoundingClientRect().width + gap : track.clientWidth;
+      return Math.max(w, Math.floor((track.clientWidth + gap) / w) * w);
+    };
+    function update() {
+      const p = pos(), m = max();
+      if (prev) prev.disabled = p < 4;
+      if (next) next.disabled = p > m - 4;
+      const nav = prev && prev.parentElement;
+      if (nav) nav.hidden = m <= 4;
+      if (count) {
+        const pages = Math.max(1, Math.ceil(m / step() - 0.05) + 1);
+        const cur = p > m - 4 && m > 0 ? pages : Math.min(pages, Math.round(p / step()) + 1);
+        count.textContent = cur + " / " + pages;
+      }
+    }
+    const go = dir => track.scrollBy({ left: dir * step() * (rtl() ? -1 : 1), behavior: "smooth" });
+    if (prev) prev.addEventListener("click", () => go(-1));
+    if (next) next.addEventListener("click", () => go(1));
+    let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    window.addEventListener("resize", update);
+    new MutationObserver(() => { track.scrollLeft = 0; update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+    update();
+  }
+  initSlider("#reelTrack", "#reelPrev", "#reelNext", "#reelCount");
+  initSlider("#fbTrack", "#fbPrev", "#fbNext", "#fbCount");
+
   /* ---------- Hero video: fades in over the photo ~2s after load ---------- */
   (function () {
     const v = $("#heroVideo");
@@ -576,6 +655,35 @@
   if (lightbox) lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
 
   /* ---------- Language (EN / AR) ---------- */
+  /* ---------- Theme (dark default, light optional) ---------- */
+  (function () {
+    const btn = $("#themeToggle");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    function setLabel() {
+      if (!btn) return;
+      const light = document.documentElement.getAttribute("data-theme") === "light";
+      const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+      const key = light ? "theme.toDark" : "theme.toLight";
+      btn.setAttribute("data-i18n-aria", key);
+      const e = window.I18N && window.I18N[key];
+      if (e) btn.setAttribute("aria-label", e[lang]);
+      if (meta) meta.setAttribute("content", light ? "#f5f4f1" : "#0c0e0e");
+    }
+    function setTheme(t) {
+      if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+      else document.documentElement.removeAttribute("data-theme");
+      try { localStorage.setItem("useed-theme", t); } catch (e) {}
+      setLabel();
+    }
+    if (btn) btn.addEventListener("click", () => {
+      document.documentElement.classList.add("theme-anim");
+      setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
+      setTimeout(() => document.documentElement.classList.remove("theme-anim"), 450);
+    });
+    new MutationObserver(setLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    setLabel();
+  })();
+
   const langBtn = $("#langToggle");
   const langLabel = $("#langLabel");
 
@@ -594,6 +702,10 @@
       if (entry && entry[lang] != null) el.innerHTML = entry[lang];
     });
 
+    $$("[data-i18n-aria]").forEach(el => {
+      const entry = window.I18N && window.I18N[el.getAttribute("data-i18n-aria")];
+      if (entry && entry[lang] != null) el.setAttribute("aria-label", entry[lang]);
+    });
     $$("[data-i18n-ph]").forEach(el => {
       const entry = window.I18N && window.I18N[el.getAttribute("data-i18n-ph")];
       if (entry && entry[lang] != null) el.setAttribute("placeholder", entry[lang]);
