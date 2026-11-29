@@ -155,11 +155,11 @@
   const vmodalClose = $("#vmodalClose");
   const vmodalBackdrop = $("#vmodalBackdrop");
 
-  function openVideo(id) {
+  function openVideo(id, start) {
     if (!vmodal || !vmodalFrame || !id) return;
     vmodalFrame.innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&rel=0" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      '?autoplay=1&rel=0' + (start ? '&start=' + parseInt(start, 10) : '') + '" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     vmodal.classList.add("open");
     vmodal.setAttribute("aria-hidden", "false");
     trapOpen(vmodal);
@@ -177,7 +177,7 @@
   $$("[data-video]").forEach(el => {
     el.addEventListener("click", e => {
       e.preventDefault();
-      openVideo(el.dataset.video);
+      openVideo(el.dataset.video, el.dataset.start);
     });
   });
   if (vmodalClose) vmodalClose.addEventListener("click", closeVideo);
@@ -210,12 +210,219 @@
       if (!vmodal || !vmodalFrame) return;
       if (vmodalBox) vmodalBox.classList.add("is-vertical");
       vmodalFrame.innerHTML = '<video src="' + el.dataset.intro + '" poster="assets/img/stories/useed-reel.jpg" controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>';
+      const v = vmodalFrame.querySelector("video"), t = parseFloat(el.dataset.t || "0");
+      if (v && t > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = t; }, { once: true });
+      const pv = document.querySelector(".meet-preview"); if (pv) pv.pause();
       vmodal.classList.add("open");
       vmodal.setAttribute("aria-hidden", "false");
       trapOpen(vmodal);
       lockScroll();
     });
   });
+  // meet section: muted looping preview plays only while on screen
+  (function () {
+    const pv = $(".meet-preview");
+    if (!pv) return;
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (saveData || reduce) return;
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          if (pv.dataset.src) { pv.src = pv.dataset.src; pv.removeAttribute("data-src"); }
+          if (!(vmodal && vmodal.classList.contains("open"))) pv.play().catch(() => {});
+        } else pv.pause();
+      });
+    }, { threshold: 0.35 }).observe(pv);
+  })();
+  // case study: animated charts (columns grow + count, retention line draws with a running marker)
+  $$(".cs").forEach(cs => {
+    const box = cs.querySelector(".cs-ret[data-retention]");
+    const svg = box && box.querySelector(".cs-chart");
+    const pts = box ? box.dataset.retention.split(",").map(Number).filter(n => !isNaN(n)) : [];
+    const W = 300, H = 120, pad = 8;
+    const yOf = v => pad + (1 - v / 100) * (H - pad * 2);
+    const valAt = k => { const f = k * (pts.length - 1), i = Math.floor(f), r = f - i; return i >= pts.length - 1 ? pts[pts.length - 1] : pts[i] + (pts[i + 1] - pts[i]) * r; };
+    let line = null;
+    if (svg && pts.length > 1) {
+      const xy = pts.map((v, i) => [(i / (pts.length - 1)) * W, yOf(v)]);
+      const d = xy.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+      svg.innerHTML =
+        '<defs><linearGradient id="csFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eb2027" stop-opacity=".5"/><stop offset="1" stop-color="#eb2027" stop-opacity="0"/></linearGradient>' +
+        '<linearGradient id="csStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5cc8"/><stop offset="1" stop-color="#eb2027"/></linearGradient></defs>' +
+        [25, 50, 75].map(g => '<line x1="0" x2="' + W + '" y1="' + yOf(g) + '" y2="' + yOf(g) + '" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 4"/>').join("") +
+        '<path class="cs-area" d="' + d + " L" + W + " " + H + " L0 " + H + ' Z" fill="url(#csFill)"/>' +
+        '<path class="cs-line" pathLength="1" d="' + d + '" fill="none" stroke="url(#csStroke)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+      line = svg.querySelector(".cs-line");
+    }
+    const mark = cs.querySelector(".cs-mark"), lbl = cs.querySelector(".cs-mark-lbl"), val = cs.querySelector(".cs-ret-val");
+    const end = pts.length ? pts[pts.length - 1] : 0;
+    if (val) val.textContent = end + "%";
+    const ease = k => 1 - Math.pow(1 - k, 3);
+    const tween = (dur, delay, fn) => { const t0 = performance.now() + delay; const step = now => { const k = Math.min(1, Math.max(0, (now - t0) / dur)); fn(k); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    let runId = 0;
+    function reset() {
+      runId++;
+      cs.classList.remove("is-play", "is-done");
+      cs.querySelectorAll(".cs-colv").forEach(b => b.textContent = "0.0M");
+      if (line) line.style.strokeDashoffset = 1;
+      if (mark) { mark.style.opacity = 0; mark.style.left = "0%"; mark.style.top = (yOf(100) / H * 100) + "%"; }
+      if (val) val.textContent = "0%";
+    }
+    function play() {
+      const id = ++runId;
+      cs.classList.remove("is-done");
+      void cs.offsetWidth;
+      cs.classList.add("is-play");
+      cs.querySelectorAll(".cs-colv").forEach((b, i) => { const to = parseFloat(b.dataset.to); tween(1300, 500 + i * 180, k => { if (id === runId) b.textContent = (to * ease(k)).toFixed(1) + "M"; }); });
+      if (val) tween(1600, 700, k => { if (id === runId) val.textContent = Math.round(end * ease(k)) + "%"; });
+      if (line) {
+        tween(2400, 900, k => {
+          if (id !== runId) return;
+          const e = ease(k), v = valAt(e);
+          line.style.strokeDashoffset = 1 - e;
+          if (mark) { mark.style.left = (e * 100) + "%"; mark.style.top = (yOf(v) / H * 100) + "%"; mark.style.opacity = k > 0 ? 1 : 0; }
+          if (lbl) lbl.textContent = Math.round(v) + "%";
+          if (k === 1) cs.classList.add("is-done");
+        });
+      }
+    }
+    // scrub: hover / drag across the chart to read the retention at any point
+    const plot = cs.querySelector(".cs-plot");
+    if (plot && line) {
+      const scrub = e => {
+        if (!cs.classList.contains("is-done")) return;
+        const r = plot.getBoundingClientRect();
+        let k = (e.clientX - r.left) / r.width; k = Math.min(1, Math.max(0, k));
+        const v = valAt(k);
+        mark.style.left = (k * 100) + "%"; mark.style.top = (yOf(v) / H * 100) + "%";
+        lbl.textContent = Math.round(v) + "% · " + Math.round(k * 100) + "%";
+        cs.classList.add("is-scrub");
+      };
+      plot.addEventListener("pointermove", scrub);
+      plot.addEventListener("pointerleave", () => {
+        if (!cs.classList.contains("is-done")) return;
+        cs.classList.remove("is-scrub");
+        mark.style.left = "100%"; mark.style.top = (yOf(end) / H * 100) + "%"; lbl.textContent = end + "%";
+      });
+    }
+    if (!("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+      cs.classList.add("is-play", "is-done"); if (line) line.style.strokeDashoffset = 0;
+      cs.querySelectorAll(".cs-colv").forEach(b => b.textContent = b.dataset.to + "M");
+      if (mark) { mark.style.left = "100%"; mark.style.top = (yOf(end) / H * 100) + "%"; mark.style.opacity = 1; } if (lbl) lbl.textContent = end + "%";
+      return;
+    }
+    reset();
+    // replay every time the case study scrolls back into view
+    let shown = false;
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.3 && !shown) { shown = true; play(); }
+      else if (!e.isIntersecting && shown) { shown = false; reset(); }
+    }), { threshold: [0, 0.3] });
+    io.observe(cs);
+  });
+
+  // about phone: play the 3D entrance once in view; tilt with the pointer on desktop
+  (function () {
+    const film = $(".ab-film"); if (!film) return;
+    const phone = film.querySelector(".hf-phone");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) { film.classList.add("is-in"); return; }
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { film.classList.add("is-in"); io.disconnect(); } }), { threshold: 0.35 });
+    io.observe(film);
+    if (phone && window.matchMedia("(hover: hover)").matches) {
+      film.addEventListener("pointermove", e => {
+        const r = film.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        phone.style.setProperty("--ty", (x * 26).toFixed(1) + "deg"); phone.style.setProperty("--tx", (-y * 18).toFixed(1) + "deg");
+      });
+      film.addEventListener("pointerleave", () => { phone.style.setProperty("--ty", "0deg"); phone.style.setProperty("--tx", "0deg"); });
+    }
+  })();
+
+  // AI section: typed prompt -> scenes render one by one -> loop
+  (function () {
+    const demo = $(".ai-demo"); if (!demo) return;
+    const type = demo.querySelector(".ai-type"), frames = $$(".ai-frame", demo), pct = demo.querySelector(".ai-pct"), st = demo.querySelector(".ai-st");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const txt = type ? type.dataset.text : "";
+    const T = k => { const e = window.I18N && window.I18N[k]; return e ? e[document.documentElement.lang === "ar" ? "ar" : "en"] : ""; };
+    if (reduce) { if (type) type.textContent = txt; frames.forEach(f => f.classList.add("is-done")); if (pct) pct.textContent = "100%"; return; }
+    let timers = [], running = false;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    function cycle() {
+      timers.forEach(clearTimeout); timers = [];
+      frames.forEach(f => f.classList.remove("is-gen", "is-done"));
+      demo.classList.remove("is-ready");
+      if (st) st.textContent = T("ai.gen") || "Generating scenes…";
+      if (pct) pct.textContent = "0%";
+      if (type) type.textContent = "";
+      let i = 0;
+      const tick = () => { if (!type) return; type.textContent = txt.slice(0, ++i); if (i < txt.length) later(tick, 34); else later(render, 380); };
+      later(tick, 400);
+      function render() {
+        frames.forEach((f, k) => {
+          later(() => f.classList.add("is-gen"), k * 520);
+          later(() => { f.classList.add("is-done"); if (pct) pct.textContent = Math.round((k + 1) / frames.length * 100) + "%"; }, k * 520 + 900);
+        });
+        later(() => { demo.classList.add("is-ready"); if (st) st.textContent = T("ai.done") || "4 scenes ready"; }, frames.length * 520 + 950);
+        later(cycle, frames.length * 520 + 4200);
+      }
+    }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting && !running) { running = true; cycle(); }
+        else if (!e.isIntersecting && running) { running = false; timers.forEach(clearTimeout); timers = []; }
+      }), { threshold: .3 }).observe(demo);
+    } else cycle();
+  })();
+
+  // horizontal rows: side arrows + a one-time "swipe" nudge so visitors know there is more
+  (function () {
+    const rtl = () => document.documentElement.dir === "rtl";
+    const rows = [["#fbTrack", true], ["#bts .bts-row", true], ["#tlTrack", true], ["#reelTrack", true]];
+    rows.forEach(([sel, withBtns]) => {
+      const track = document.querySelector(sel);
+      if (!track || track.dataset.hs) return;
+      track.dataset.hs = "1";
+      let prev, next;
+      if (withBtns) {
+        const wrap = document.createElement("div");
+        wrap.className = "hs-wrap";
+        track.parentNode.insertBefore(wrap, track);
+        wrap.appendChild(track);
+        const mk = (cls, label, d) => { const b = document.createElement("button"); b.type = "button"; b.className = "hs-btn " + cls; b.setAttribute("aria-label", label); b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; wrap.appendChild(b); return b; };
+        prev = mk("hs-prev", "Previous", "M15 5l-7 7 7 7");
+        next = mk("hs-next", "Next", "M9 5l7 7-7 7");
+        const go = d => track.scrollBy({ left: d * track.clientWidth * 0.8 * (rtl() ? -1 : 1), behavior: "smooth" });
+        prev.addEventListener("click", () => go(-1));
+        next.addEventListener("click", () => go(1));
+      }
+      const upd = () => {
+        const m = track.scrollWidth - track.clientWidth, pos = Math.abs(track.scrollLeft);
+        const can = m > 6;
+        track.classList.toggle("hs-more-end", can && pos < m - 6);
+        track.classList.toggle("hs-more-start", can && pos > 6);
+        if (prev) { prev.hidden = !can; prev.disabled = pos <= 6; }
+        if (next) { next.hidden = !can; next.disabled = pos >= m - 6; }
+      };
+      let t; track.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(upd, 50); }, { passive: true });
+      window.addEventListener("resize", upd);
+      new MutationObserver(upd).observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
+      upd();
+      if ("IntersectionObserver" in window && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        const io = new IntersectionObserver(es => es.forEach(e => {
+          if (!e.isIntersecting) return;
+          io.disconnect();
+          if (track.scrollWidth - track.clientWidth < 6 || !track.animate) return;
+          const dx = rtl() ? 46 : -46;
+          [...track.children].forEach(c => c.animate([{ transform: "translateX(0)" }, { transform: "translateX(" + dx + "px)" }, { transform: "translateX(0)" }], { duration: 1100, delay: 400, easing: "cubic-bezier(.45,0,.25,1)" }));
+        }), { threshold: 0.6 });
+        io.observe(track);
+      }
+    });
+  })();
+
   // load TikTok poster iframes only when they come near the screen
   const ttPosters = $$(".tt-poster[data-src]");
   const loadPoster = f => { if (f.dataset.src) { f.src = f.dataset.src; f.removeAttribute("data-src"); f.addEventListener("load", () => f.classList.add("is-on"), { once: true }); } };
