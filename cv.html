@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Elsayed (Useed) — CV | Video Editor &amp; Videographer</title>
+<meta name="description" content="CV of Youssef Elsayed (Useed) — video editor, videographer and content creator. 5+ years, 300M+ views, one-man crew based in Giza, Egypt.">
+<link rel="canonical" href="https://useedart.github.io/cv.html">
+<meta name="theme-color" content="#0c0e0e">
+<link rel="icon" href="assets/img/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Youssef Elsayed (Useed) — CV">
+<meta property="og:description" content="Video editor, videographer and content creator. 5+ years, 300M+ views, one-man crew.">
+<meta property="og:url" content="https://useedart.github.io/cv.html">
+<style>
+  :root {
+    --ink: #1a1d1f;
+    --ink-strong: #0c0e0e;
+    --ink-soft: #2b3133;
+    --muted: #6b7275;
+    --red: #d61f26;
+    --line: #dfe3e4;
+    --paper: #ffffff;
+    --backdrop: #15181a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--backdrop);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: inherit; }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(12, 14, 14, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+  }
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  .bar-back {
+    color: #f3f5f6;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .05);
+  }
+  .bar-back:hover { background: rgba(255, 255, 255, .12); }
+  .bar-print {
+    color: #fff;
+    background: var(--red);
+    border: 1px solid var(--red);
+  }
+  .bar-print:hover { transform: translateY(-1px); }
+  .bar svg { width: 16px; height: 16px; flex: none; }
+
+  /* ---------- paper ---------- */
+  .paper {
+    max-width: 880px;
+    margin: 26px auto 60px;
+    padding: 42px 46px 48px;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  }
+
+  .name {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.05;
+    color: var(--ink-strong);
+  }
+  .role {
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--red);
+  }
+  .meta {
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: #4a5052;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 0;
+  }
+  .meta a { text-decoration: none; }
+  .meta a:hover { color: var(--red); }
+  .meta i { font-style: normal; color: #c3c8ca; padding: 0 9px; }
+  .rule { height: 2px; background: var(--ink-strong); margin: 16px 0 0; }
+
+  h2 {
+    margin: 26px 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink-strong);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  p { margin: 0; }
+  .summary { color: var(--ink-soft); font-size: 15px; text-align: justify; }
+
+  .job, .case { margin-top: 17px; }
+  .job:first-of-type { margin-top: 4px; }
+  .case { margin-top: 4px; }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .job-title { font-size: 16px; font-weight: 700; color: var(--ink-strong); }
+  .job-when {
+    flex: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .case .job-when { color: var(--red); font-weight: 700; font-size: 14px; }
+  .job-org {
+    margin-top: 2px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--red);
+  }
+  ul { margin: 7px 0 0; padding: 0; list-style: none; }
+  li {
+    position: relative;
+    padding-left: 16px;
+    margin-top: 5px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .62em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  li b, .kv b { font-weight: 600; color: var(--ink-strong); }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 34px;
+  }
+  .kv { margin-top: 5px; font-size: 14.5px; color: var(--ink-soft); }
+  .skills ul { margin: 4px 0 0; }
+  .skill-group {
+    margin-top: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--red);
+  }
+  .skills > div > .skill-group:first-child { margin-top: 2px; }
+
+  .foot {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .foot a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  /* ---------- phones ---------- */
+  @media screen and (max-width: 720px) {
+    .paper { margin: 14px auto 40px; padding: 26px 20px 30px; border-radius: 10px; }
+    .name { font-size: 27px; }
+    .role { font-size: 14.5px; }
+    .meta { font-size: 12.5px; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .meta i { display: none; }
+    .job-top { flex-direction: column; gap: 1px; }
+    .job-when { font-size: 12.5px; }
+    .job-title { font-size: 15px; }
+    .two { grid-template-columns: 1fr; gap: 0; }
+    .skills > div:last-child .skill-group:first-child { margin-top: 13px; }
+    h2 { margin: 22px 0 9px; }
+    .bar { padding: 10px 12px; }
+    .bar a { padding: 8px 12px; font-size: 13px; }
+  }
+
+  /* ---------- printing / save as PDF ---------- */
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  @media print {
+    body { background: #fff; }
+    .bar, .foot { display: none; }
+    body { line-height: 1.46; }
+    .paper {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 9.6pt;
+      line-height: 1.46;
+    }
+    .name { font-size: 23pt; line-height: 1.05; }
+    .role { font-size: 10.6pt; margin-top: 3px; }
+    .meta { display: block; font-size: 8.9pt; margin-top: 7px; }
+    .meta span, .meta a { white-space: nowrap; }
+    .meta i { display: inline; padding: 0 6px; }
+    .rule { margin-top: 11px; }
+    h2 { margin: 15px 0 7px; font-size: 8.4pt; padding-bottom: 4px; }
+    .summary, li, .kv { font-size: 9.6pt; }
+    .job-title { font-size: 10.1pt; }
+    .job-when { font-size: 8.4pt; }
+    .job-org { font-size: 9.2pt; margin-top: 1px; }
+    .skill-group { font-size: 8.8pt; margin-top: 6px; }
+    .job, .case { margin-top: 10px; page-break-inside: avoid; }
+    .job:first-of-type, .case { margin-top: 2px; }
+    .job-top { flex-direction: row; gap: 10px; }
+    ul { margin-top: 4px; }
+    li { margin-top: 2.5px; padding-left: 11px; }
+    li::before { left: 1px; top: .56em; width: 3px; height: 3px; }
+    .kv { margin-top: 2px; }
+    .two { grid-template-columns: 1fr 1fr; gap: 2px 26px; }
+    .skills ul { margin-top: 2px; }
+    .skills li { margin-top: 1.5px; }
+    .skills > div > .skill-group:first-child { margin-top: 0; }
+    .skills > div:last-child .skill-group:first-child { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+
+  <nav class="bar">
+    <a class="bar-back" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>Back to portfolio</span>
+    </a>
+    <a class="bar-print" href="#" onclick="window.print();return false;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+      <span>Print / Save as PDF</span>
+    </a>
+  </nav>
+
+  <main class="paper">
+
+    <header>
+      <div class="name">Youssef Elsayed</div>
+      <div class="role">Video Editor &amp; Videographer — One-Man Crew</div>
+      <div class="meta">
+        <span>Giza, Egypt</span><i>|</i><a href="tel:+201142256322">+20 114 225 6322</a><i>|</i><a href="mailto:g35degy@gmail.com">g35degy@gmail.com</a><i>|</i><a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener">linkedin.com/in/iuseedx</a><i>|</i><a href="https://youtube.com/@Useedx" target="_blank" rel="noopener">youtube.com/@Useedx</a><i>|</i><a href="https://useedart.github.io">useedart.github.io</a>
+      </div>
+      <div class="rule"></div>
+    </header>
+
+    <h2>Profile</h2>
+    <p class="summary">Video editor, videographer and content creator with <b>5+ years</b> of experience and work that has gathered <b>300M+ views</b>. I operate as a one-man crew — writing, shooting, directing, editing, sound design, colour and final delivery. I build and publish my own content first, which is how I know what holds attention before anyone pays for it. Computer-science graduate with Excellent Honours (10th in cohort), and a selected instructor in Egypt's national Digital Content Creator initiative.</p>
+
+    <h2>Education</h2>
+    <div class="job">
+      <div class="job-top"><span class="job-title">BSc Computer Science &amp; Information Systems</span><span class="job-when">2022 — 2025</span></div>
+      <div class="job-org">City of Culture &amp; Science — Egypt</div>
+      <ul>
+        <li>Graduated with <b>Excellent Honours and Distinction — ranked 10th in the cohort</b>.</li>
+      </ul>
+    </div>
+
+    <h2>My Own Work — Case Study</h2>
+    <div class="case">
+      <div class="job-top"><span class="job-title">“Ronaldo’s banned celebration” — my own video, on my own channel</span><span class="job-when">11.4M views</span></div>
+      <ul>
+        <li>I came up with the idea, wrote it, shot it, edited it and published it myself — start to finish, no client and no team.</li>
+        <li><b>11.4M views</b> across TikTok (4.4M), YouTube (4.3M) and Instagram (2.7M), with <b>77% of viewers watching to the end</b>.</li>
+        <li>The hook, pacing and cuts were built to hold every second — the same approach I bring to the work I do for others.</li>
+      </ul>
+    </div>
+
+    <h2>Professional Experience</h2>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Videographer</span><span class="job-when">Aug 2025 — Present</span></div>
+      <div class="job-org">Rawwy LLC — Cairo, Egypt</div>
+      <ul>
+        <li>Produce and film video content for Rawwy, a specialist partner navigating the gaming landscape across the MENA region.</li>
+        <li>Deliver videography that builds authentic, lasting connections between gaming brands and their players.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Photographer &amp; Video Editor</span><span class="job-when">Mar 2025 — Present</span></div>
+      <div class="job-org">Zada Developments — Cairo, Egypt</div>
+      <ul>
+        <li>Lead photography and video editing for the marketing department, planning and producing content that carries live campaigns.</li>
+        <li>Own the full production cycle — filming, stills and post-production — turning marketing briefs into polished, on-brand visual content.</li>
+        <li>Work directly with the marketing team to keep every asset aligned with campaign goals and brand identity.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Videographer &amp; Video Editor</span><span class="job-when">Mar 2025 — Present</span></div>
+      <div class="job-org">Aqari Alyoum Development — Cairo, Egypt</div>
+      <ul>
+        <li>Shoot and edit marketing content for one of Egypt's leading real-estate developers, covering major property developments nationwide.</li>
+        <li><b>Honoured at the company's annual ceremony</b> for the year's visual output.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Content Creator &amp; Channel Owner</span><span class="job-when">Feb 2022 — Present</span></div>
+      <div class="job-org">Useed — Giza, Egypt</div>
+      <ul>
+        <li>Write, shoot and edit sports and entertainment content end to end; grown the channel past <b>50K subscribers</b> across YouTube, Instagram and TikTok.</li>
+        <li>Run every format, hook and edit on my own audience first, and publish on my own schedule — see the case study above.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Freelance Video Editor</span><span class="job-when">2021 — Present</span></div>
+      <div class="job-org">Creators &amp; brands across the Middle East</div>
+      <ul>
+        <li>Edit long-form videos for some of the region's largest creators — including <b>Dyler</b> and <b>The Horror</b> — matching each channel's voice and pacing; work contributing to <b>300M+ cumulative views</b>.</li>
+        <li>Deliver campaign reels and vertical cuts for global brands, among them <b>Burger King</b> and <b>Snickers</b>.</li>
+        <li>Handle hooks, structure, sound design, colour grading, subtitles and motion graphics, frequently on a <b>24-hour turnaround</b>.</li>
+        <li>Received an on-stream live reaction to one of my edits from <b>Aboflah</b>, the Middle East's biggest content creator.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Graphic Design Instructor</span><span class="job-when">2018 — 2020</span></div>
+      <div class="job-org">School Activities — Yanbu, Saudi Arabia</div>
+      <ul>
+        <li>Taught graphic design within extracurricular programmes, building students' foundational design and visual-communication skills.</li>
+      </ul>
+    </div>
+
+    <h2>Achievements &amp; Recognition</h2>
+    <ul>
+      <li><b>Selected Instructor — Digital Content Creator initiative</b>, Egyptian Ministry of Youth &amp; Sports × Wisdom House. Led a specialised session on video editing and content creation for the national programme.</li>
+      <li><b>Selected Creator — chosen from 4,000+ applicants</b> for the same initiative, after a rigorous interview and skills evaluation in photography, video editing and digital innovation.</li>
+      <li><b>Top 10 of 206 — Youth Green Reels</b> (first edition), EC4SDF × CEDARE, under the Ministries of Social Solidarity, Environment, and Youth &amp; Sports. Carbon-footprint awareness reel written, shot and edited solo.</li>
+      <li><b>Honoured at the Aqari Alyoum annual company ceremony</b> as in-house videographer and editor.</li>
+    </ul>
+
+    <h2>Skills</h2>
+    <div class="two skills">
+      <div>
+        <div class="skill-group">Shooting</div>
+        <ul>
+          <li>Videography, lighting &amp; audio capture</li>
+          <li>Photography, retouching &amp; enhancement</li>
+          <li>Directing talent and on-location shoots</li>
+        </ul>
+        <div class="skill-group">Editing &amp; post-production</div>
+        <ul>
+          <li>Video editing &amp; post-production</li>
+          <li>Short-form / vertical editing</li>
+          <li>Colour grading &amp; sound design</li>
+          <li>Motion graphics &amp; subtitling</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skill-group">Creative</div>
+        <ul>
+          <li>Storytelling, scripting &amp; hooks</li>
+          <li>Content strategy &amp; digital marketing</li>
+          <li>Graphic design</li>
+        </ul>
+        <div class="skill-group">Delivery</div>
+        <ul>
+          <li>Project management &amp; client communication</li>
+          <li>Fast turnarounds under deadline</li>
+          <li>End-to-end solo production (one-man crew)</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Languages &amp; Availability</h2>
+    <div class="two">
+      <div>
+        <div class="kv"><b>Arabic</b> — Native</div>
+        <div class="kv"><b>English</b> — Professional working proficiency</div>
+      </div>
+      <div>
+        <div class="kv"><b>Military service completed</b></div>
+        <div class="kv">Available for travel and on-location shoots, with full kit</div>
+      </div>
+    </div>
+
+    <p class="foot">See the work behind this CV at <a href="index.html">useedart.github.io</a> — showreel, case study and full archive.</p>
+
+  </main>
+
+</body>
+</html>

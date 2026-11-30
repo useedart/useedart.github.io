@@ -73,7 +73,7 @@ window.I18N = {
   "about.statL2": { en: "Total views", ar: "إجمالي المشاهدات" },
   "about.statL3": { en: "Brands &amp; creators", ar: "علامة وصانع محتوى" },
   "about.cvTitle": { en: "View my CV", ar: "اطّلع على السيرة الذاتية" },
-  "about.cvMeta": { en: "Experience, education & results on 2 pages", ar: "الخبرة والتعليم والنتايج في صفحتين" },
+  "about.cvMeta": { en: "Opens in your browser — no download", ar: "بتفتح في المتصفح على طول — من غير تحميل" },
   "about.cv":     { en: "Download CV", ar: "حمّل السيرة الذاتية" },
   "about.titleH": { en: "One person.<br><em>Start to finish.</em>", ar: "شخص واحد.<br><em>من الأول للآخر.</em>" },
   "about.wid":    { en: "What I do", ar: "اللي بعمله" },
