@@ -186,9 +186,9 @@
   if (vmodalBackdrop) vmodalBackdrop.addEventListener("click", closeVideo);
 
   /* ---------- Local landscape video modal (e.g. graduation day) ---------- */
-  function openLocalVideo(src, poster) {
+  function openLocalVideo(src, poster, vertical) {
     if (!vmodal || !vmodalFrame || !src) return;
-    const box = vmodal.querySelector(".vmodal-box"); if (box) box.classList.remove("is-vertical");
+    const box = vmodal.querySelector(".vmodal-box"); if (box) box.classList.toggle("is-vertical", !!vertical);
     vmodalFrame.innerHTML = '<video src="' + src + '"' + (poster ? ' poster="' + poster + '"' : '') + ' controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000"></video>';
     vmodal.classList.add("open");
     vmodal.setAttribute("aria-hidden", "false");
@@ -198,7 +198,7 @@
   $$("[data-video-local]").forEach(el => {
     el.addEventListener("click", e => {
       e.preventDefault();
-      openLocalVideo(el.dataset.videoLocal, el.dataset.poster);
+      openLocalVideo(el.dataset.videoLocal, el.dataset.poster, el.hasAttribute("data-vertical"));
     });
   });
 
