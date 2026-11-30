@@ -430,7 +430,7 @@
   // horizontal rows: side arrows + a one-time "swipe" nudge so visitors know there is more
   (function () {
     const rtl = () => document.documentElement.dir === "rtl";
-    const rows = [["#fbTrack", true], ["#contact .bts-row", true], ["#tlTrack", true], ["#reelTrack", true]];
+    const rows = [["#fbTrack", true], ["#contact .bts-row", true], ["#xpList", true], ["#reelTrack", true]];
     rows.forEach(([sel, withBtns]) => {
       const track = document.querySelector(sel);
       if (!track || track.dataset.hs) return;
@@ -1092,7 +1092,7 @@
   const form = $("#contactForm");
   if (form) {
     const WA = "201142256322";
-    const MAIL = "g35degy@gmail.com";
+    const MAIL = "youssefelsayedmp4@gmail.com";
     const note = $("#cfNote");
     const t = key => {
       const lang = document.documentElement.lang === "ar" ? "ar" : "en";

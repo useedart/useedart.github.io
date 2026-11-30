@@ -4492,3 +4492,127 @@ html[lang="ar"] .ai-cap { direction: rtl; }
 html[data-theme="light"] .ba-copy h3, html[data-theme="light"] .v2-head h2 { color: var(--white); }
 #services, #contact { overflow-x: clip; }
 #contact .bts, #contact .bts-body { min-width: 0; max-width: 100%; }
+
+
+/* ============================================================
+   Experience — horizontal career line (dates above, no boxes)
+   ============================================================ */
+.xp {
+  list-style: none; margin: 22px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.xp-item { position: relative; display: flex; flex-direction: column; padding-top: 0; padding-inline-end: 18px; min-width: 0; }
+.xp-item:last-child { padding-inline-end: 0; }
+.xp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; min-height: 36px; padding-bottom: 12px; }
+.xp-when { display: flex; flex-direction: column; gap: 4px; }
+.xp-start { font-size: 13px; font-weight: 700; letter-spacing: .09em; color: var(--white); white-space: nowrap; }
+.xp-end { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 600; letter-spacing: .1em; color: var(--muted-2); white-space: nowrap; }
+.xp-end.is-live { color: var(--red-soft); }
+.xp-end.is-live::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--red); animation: xpLive 2s ease-out infinite;
+}
+@keyframes xpLive { 0% { box-shadow: 0 0 0 0 rgba(235,32,39,.55); } 70% { box-shadow: 0 0 0 7px rgba(235,32,39,0); } 100% { box-shadow: 0 0 0 0 rgba(235,32,39,0); } }
+
+/* the line + the dot sit between the date and the text */
+.xp-item::before {
+  content: ""; position: absolute; inset-inline: 0; top: 49px; height: 1px; background: var(--line-strong);
+}
+.xp-item:last-child::before { display: none; }
+.xp-dot {
+  position: absolute; top: 44px; inset-inline-start: 0;
+  width: 11px; height: 11px; border-radius: 50%;
+  border: 2px solid var(--muted-2); background: var(--bg); z-index: 1;
+}
+.xp-item.is-now .xp-dot { border-color: var(--red); background: var(--red); box-shadow: 0 0 0 5px rgba(235, 32, 39, .16); }
+.xp-item h3 { margin: 28px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--white); }
+html[lang="ar"] .xp-item h3 { line-height: 1.6; }
+.xp-org { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.45; color: var(--muted-2); }
+.xp-desc { margin: 9px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+html[lang="ar"] .xp-desc { line-height: 1.8; }
+
+.xp-type {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 3px 8px; border-radius: 999px;
+  border: 1px solid var(--line-strong); color: var(--muted);
+  font-size: 9.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; white-space: nowrap;
+}
+html[lang="ar"] .xp-type { letter-spacing: 0; font-size: 11px; }
+.xp-type--full { background: var(--red-fill); border-color: var(--red-fill); color: #fff; }
+.xp-type--contract { border-color: rgba(235, 32, 39, .6); color: var(--red-soft); background: rgba(235, 32, 39, .08); }
+
+/* tablet + phone: one swipeable row (keeps the page short) */
+@media (max-width: 1099px) {
+  .xp {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(230px, 36%);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .xp::-webkit-scrollbar { display: none; }
+  .xp-item { scroll-snap-align: start; }
+  .xp-item:last-child { padding-inline-end: 18px; }
+}
+@media (max-width: 720px) { .xp { grid-auto-columns: 78%; } }
+@media (prefers-reduced-motion: reduce) { .xp-end.is-live::before { animation: none; } .xp { scroll-behavior: auto; } }
+
+/* Experience: the "own channel" chip links to the YouTube channel */
+.xp-type--link { gap: 5px; text-decoration: none; cursor: pointer; transition: border-color .2s, color .2s, background-color .2s; }
+.xp-type--link i { font-size: 11px; color: var(--red); }
+.xp-type--link:hover, .xp-type--link:focus-visible { border-color: var(--red); color: var(--white); background: rgba(235, 32, 39, .12); }
+
+/* Experience: divider + breathing room between the awards and the career path */
+#clients .v2-sub--career { margin: 44px 0 0; padding-top: 34px; }
+#clients .v2-sub--career + .xp { margin-top: 26px; }
+#clients .v2-sub--career .v2-sub-desc { margin: 8px 0 0; max-width: 760px; font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+html[lang="ar"] #clients .v2-sub--career .v2-sub-desc { line-height: 1.85; }
+
+/* Career path title: same font + size as the section heading (.v2-head h2) */
+#clients .v2-sub--career h3 { margin: 0; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; color: var(--white); }
+html[lang="ar"] #clients .v2-sub--career h3 { line-height: 1.35; letter-spacing: 0; }
+
+/* ---------- Feedback: the ministry-endorsed session (first tile) ---------- */
+@media (min-width: 1200px) { .fb-row { grid-template-columns: 1.7fr minmax(0, 1fr) 1.3fr repeat(3, minmax(0, 1fr)); } }
+.fb-goldwrap { position: relative; min-width: 0; }
+.fb-goldwrap > .fb-tile { width: 100%; height: 100%; }
+.fb-tile.fb-gold { border: 1px solid rgba(242, 193, 78, .6); box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+.fb-gold img { object-position: 28% 30%; }
+.fb-gold .fb-shade { background: linear-gradient(to top, rgba(0, 0, 0, .95) 0, rgba(0, 0, 0, .82) 34%, rgba(0, 0, 0, .4) 58%, rgba(0, 0, 0, 0) 80%); }
+.fb-gold .fb-txt { gap: 6px; padding: 16px; }
+.fb-gold .fb-txt strong { font-size: 15px; line-height: 1.35; color: #fff; -webkit-line-clamp: 2; }
+.fb-endorse {
+  display: inline-flex; align-items: flex-start; gap: 6px;
+  font-size: 10.5px; font-weight: 700; line-height: 1.4; letter-spacing: .02em; color: #f2c14e;
+}
+.fb-endorse i { flex: none; margin-top: 1px; font-size: 11px; }
+.fb-endorse span { display: block !important; -webkit-line-clamp: unset !important; overflow: visible !important; font-size: inherit !important; color: inherit !important; }
+html[lang="ar"] .fb-endorse { font-size: 11.5px; letter-spacing: 0; line-height: 1.55; }
+.fb-tile.fb-gold:focus-visible { outline-color: #f2c14e; }
+/* the official seal sits on the card's top corner, half outside the video */
+.fb-corner {
+  position: absolute; z-index: 2; top: -12px; inset-inline-start: -10px;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #fff; padding: 2px; object-fit: contain;
+  box-shadow: 0 0 0 2px #f2c14e, 0 8px 20px rgba(0, 0, 0, .5);
+  pointer-events: none;
+}
+/* six tiles: swipe row below 1200px so the titles keep room */
+@media (max-width: 1199px) {
+  .fb-row {
+    height: auto; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(220px, 30%);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+    padding-top: 14px; padding-inline-start: 10px;
+  }
+  .fb-row::-webkit-scrollbar { display: none; }
+  .fb-tile { aspect-ratio: 4 / 5; scroll-snap-align: start; }
+  .fb-goldwrap { scroll-snap-align: start; }
+  .fb-goldwrap > .fb-tile { aspect-ratio: 4 / 5; }
+  .fb-feat { grid-column: auto; }
+}
+@media (max-width: 999px) { .fb-row { grid-auto-columns: minmax(220px, 38%); } .fb-corner { width: 46px; height: 46px; top: -10px; inset-inline-start: -8px; } }
+@media (max-width: 720px) { .fb-row { grid-auto-columns: 66%; } }
+
+/* Balanced line breaks for the long section headings (no one-word last line) */
+.v2-head h2, #clients .v2-sub--career h3 { text-wrap: balance; }
+
+/* "Awards & experience": same font + size as the section heading (.v2-head h2) */
+#clients #experience h3 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
+html[lang="ar"] #clients #experience h3 { line-height: 1.35; letter-spacing: 0; }
