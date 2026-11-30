@@ -73,9 +73,8 @@ i { font-style: normal; }
 
 /* ---------- Reveal ---------- */
 .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity .65s var(--ease), transform .65s var(--ease);
+  opacity: 1;
+  transform: none;
 }
 .reveal.in {
   opacity: 1;
@@ -570,15 +569,6 @@ section[id] { scroll-margin-top: 60px; }
 }
 
 /* stagger */
-.card-grid > .reveal:nth-child(2),
-.feedback-grid > .reveal:nth-child(2),
-.edu-grid > .reveal:nth-child(2) { transition-delay: .06s; }
-.card-grid > .reveal:nth-child(3),
-.feedback-grid > .reveal:nth-child(3) { transition-delay: .12s; }
-.client-grid > .reveal:nth-child(5n+2) { transition-delay: .06s; }
-.client-grid > .reveal:nth-child(5n+3) { transition-delay: .12s; }
-.client-grid > .reveal:nth-child(5n+4) { transition-delay: .18s; }
-.client-grid > .reveal:nth-child(5n+5) { transition-delay: .24s; }
 
 /* ---------- About ---------- */
 .about-grid {
@@ -4616,3 +4606,33 @@ html[lang="ar"] .fb-endorse { font-size: 11.5px; letter-spacing: 0; line-height:
 /* "Awards & experience": same font + size as the section heading (.v2-head h2) */
 #clients #experience h3 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -.025em; font-weight: 700; text-wrap: balance; }
 html[lang="ar"] #clients #experience h3 { line-height: 1.35; letter-spacing: 0; }
+
+
+/* ============================================================
+   Speed: no fade-in on scroll, fewer looping animations
+   (the swipe-row "nudge" in JS is kept on purpose)
+   ============================================================ */
+/* work-archive cards no longer fade/slide in when the tab changes */
+.wk-card.wk-in { animation: none; }
+
+/* About phone: shown straight away — no 3D entrance, boot flash, float, glare or rings */
+.hf-rig, .ab-film .duo-tag, .ab-film .hf-play { opacity: 1 !important; transform: none !important; translate: none !important; scale: 1 !important; transition: none !important; animation: none !important; }
+.hf-boot, .hf-glare::before, .ab-rings i { animation: none !important; }
+
+/* heavy decorative loops (large blurred/rotating gradients) */
+.ai-orb, .ai-glow, .ai-promo .ai-glow, .ai-h em { animation: none !important; }
+
+/* phones + tablets: stop every decorative loop (paint-heavy box-shadow pulses, floats, shines) */
+@media (max-width: 999px) {
+  .hero-kb, .pulse-dot::after, .meet-phone, .meet-chip, .meet-dot, .meet-play.is-on, .about-film .meet-sound,
+  .hf-phone, .hf-play, .hf-arrow, .mcl-arrow, .duo-tag svg, .ab-dot, .cv-go i, .cs.is-done .cs-colbar::after,
+  .cs.is-play .cs-dot, .cs.is-done .cs-mark, .hs-next:not(:disabled), .rp-heart,
+  .pp-book, .pp-cover::after, .pp-plane, .xp-end.is-live::before, .tl-hint i { animation: none !important; }
+}
+
+/* Career row: no arrow buttons (they covered the text) — edge fade shows there is more */
+#contact .bts-row.hs-more-end, #fbTrack.hs-more-end, #xpList.hs-more-end, #reelTrack.hs-more-end { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+#contact .bts-row.hs-more-start.hs-more-end, #fbTrack.hs-more-start.hs-more-end, #xpList.hs-more-start.hs-more-end, #reelTrack.hs-more-start.hs-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+#contact .bts-row.hs-more-start:not(.hs-more-end), #fbTrack.hs-more-start:not(.hs-more-end), #xpList.hs-more-start:not(.hs-more-end), #reelTrack.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+html[dir="rtl"] #contact .bts-row.hs-more-end:not(.hs-more-start), html[dir="rtl"] #fbTrack.hs-more-end:not(.hs-more-start), html[dir="rtl"] #xpList.hs-more-end:not(.hs-more-start), html[dir="rtl"] #reelTrack.hs-more-end:not(.hs-more-start) { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
+html[dir="rtl"] #contact .bts-row.hs-more-start:not(.hs-more-end), html[dir="rtl"] #fbTrack.hs-more-start:not(.hs-more-end), html[dir="rtl"] #xpList.hs-more-start:not(.hs-more-end), html[dir="rtl"] #reelTrack.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
