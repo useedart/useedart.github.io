@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /about-lab.html
 Disallow: /about-lab2.html
+Disallow: /index-v2.html
 Disallow: /cv/
 Disallow: /Claude%20outputs/
 

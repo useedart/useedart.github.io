@@ -40,7 +40,7 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="css/style.css?v=20261129f">
+  <link rel="stylesheet" href="css/style-v2.css?v=20261129f">
   <!-- الأيقونات بتتحمّل بشكل غير معطِّل للرسم -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
@@ -87,10 +87,9 @@
         <ul class="nav-menu" id="navMenu">
           <li><a href="#home" class="nav-link active" data-i18n="nav.home">Home</a></li>
           <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+          <li><a href="#services" class="nav-link" data-i18n="nav.services">Services</a></li>
           <li><a href="#work" class="nav-link" data-i18n="nav.work">Work</a></li>
           <li><a href="#clients" class="nav-link" data-i18n="nav.clients">Clients</a></li>
-          <li><a href="#feedback" class="nav-link" data-i18n="nav.feedback">Feedback</a></li>
-          <li><a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a></li>
           <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
         </ul>
       </nav>
@@ -114,11 +113,9 @@
     <ul class="mobile-list">
       <li><a href="#home" data-i18n="nav.home">Home</a></li>
       <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#services" data-i18n="nav.services">Services</a></li>
       <li><a href="#work" data-i18n="nav.work">Work</a></li>
       <li><a href="#clients" data-i18n="nav.clients">Clients</a></li>
-      <li><a href="#feedback" data-i18n="nav.feedback">Feedback</a></li>
-      <li><a href="#experience" data-i18n="nav.experience">Experience</a></li>
-      <li><a href="#process" data-i18n="nav.process">Process</a></li>
       <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <a href="#contact" class="btn btn-red mobile-cta" data-i18n="nav.cta">Let's Talk</a>
@@ -133,7 +130,7 @@
 
   <main id="main">
 
-    <section class="hero" id="home">
+<section class="hero" id="home">
       <div class="container">
         <div class="hero-banner">
           <img fetchpriority="high" class="hero-img hero-kb" src="assets/img/hero-main.jpg" alt="Youssef Elsayed (Useed) on set — shooting and editing as a one-man crew" width="1800" height="1200">
@@ -142,8 +139,8 @@
           <div class="hero-grain" aria-hidden="true"></div>
           <div class="hero-content">
             <span class="hero-eyebrow"><span class="pulse-dot"></span><span data-i18n="hero.badge">Video editor · Producer · Content creator</span></span>
-            <h1 data-i18n="hero.title">One-man crew</h1>
-            <p class="hero-sub" data-i18n="hero.sub">Camera, edit, sound — one person. Five years with the Middle East's biggest creators.</p>
+            <h1 data-i18n-html="hero.titleV2">One-man crew</h1>
+            <p class="hero-sub" data-i18n="hero.subV2">Videographer, photographer, video editor and content creator. I do all of it myself, start to finish.</p>
             <div class="hero-actions">
               <button class="btn btn-red btn-lg" type="button" data-intro="assets/video/useed-reel.mp4">
                 <span data-i18n="hero.cta">Watch the showreel</span>
@@ -170,10 +167,24 @@
             <svg class="credential-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M6.4 10.3l2.4 2.4 4.8-4.9"/></svg>
           </a>
         </div>
+
+        <div class="hero-trust reveal">
+          <span class="hero-trust-arrow" aria-hidden="true"><svg viewBox="0 0 70 50" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10c14 2 32 10 44 24M47 24l8 10 10-6"/></svg></span>
+          <span class="hero-trust-label" data-i18n="trust.label">TRUSTED BY</span>
+          <ul class="hero-trust-logos">
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/snickers.png" alt="Snickers" width="440" height="240"></li>
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/burger-king.png" alt="Burger King" width="440" height="240"></li>
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/freefire.png" alt="Free Fire" width="440" height="240"></li>
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/top-eleven.png" alt="Top Eleven" width="440" height="240"></li>
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/axe.png" alt="AXE" width="440" height="240"></li>
+            <li><img loading="lazy" decoding="async" src="assets/img/logos/mlbb.png" alt="MLBB" width="440" height="240"></li>
+          </ul>
+          <a class="hero-trust-more" href="#clients"><span data-i18n="trust.more">26 brands &amp; creators</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="about">
+    <section class="section v2-sec" id="about">
       <div class="container">
         <div class="ab reveal">
           <div class="ab-copy">
@@ -181,6 +192,15 @@
             <h2 class="ab-title" data-i18n-html="about.titleH">One person.<br><em>Start to finish.</em></h2>
             <p class="ab-lead" data-i18n-html="about.p1">I'm <strong>Youssef Elsayed</strong>, also known as <strong>Useed</strong>. Video editor and content creator, <strong>5+ years</strong> in.</p>
             <p data-i18n-html="about.p2">I work as a <strong>one-man crew</strong>: shooting, directing, editing, sound and delivery. My <strong>digital marketing</strong> background keeps every video focused on its goal.</p>
+            <div class="dom ab-dom">
+          <span class="ab-dom-label" data-i18n="dom.title">Fields I've worked in</span>
+          <div class="dom-grid">
+            <a class="dom-card" href="#more-work" data-more-work="realestate" style="--c: #f2b51c"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><strong data-i18n="dom.re">Real estate</strong><span class="dom-go" aria-hidden="true">→</span></a>
+            <a class="dom-card" href="#more-work" data-more-work="all" style="--c: #7aa7ff"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span><strong data-i18n="dom.legal">Legal</strong><span class="dom-go" aria-hidden="true">→</span></a>
+            <a class="dom-card" href="#more-work" data-more-work="entertainment" style="--c: #ff5cc8"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><strong data-i18n="dom.ent">Entertainment</strong><span class="dom-go" aria-hidden="true">→</span></a>
+            <a class="dom-card" href="#more-work" data-more-work="science" style="--c: #7ee2a8"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/></svg></span><strong data-i18n="dom.sci">Science &amp; awareness</strong><span class="dom-go" aria-hidden="true">→</span></a>
+          </div>
+        </div>
             <a class="cv-card" href="assets/Youssef_Elsayed_CV.pdf" target="_blank" rel="noopener">
               <span class="cv-doc" aria-hidden="true"><span class="cv-doc-tag">CV</span><i></i><i></i><i></i><i></i></span>
               <span class="cv-txt"><strong data-i18n="about.cvTitle">Download my CV</strong><span data-i18n="about.cvMeta">PDF · 2 pages · experience, clients &amp; results</span></span>
@@ -198,8 +218,8 @@
               <span class="duo-tag" aria-hidden="true"><span data-i18n="meet.callout">Tap here, watch the film</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></span>
               <div class="hf-rig"><button class="hf-phone" type="button" data-intro="assets/video/useed-reel.mp4" aria-label="Play: Meet Useed in 60 seconds" data-i18n-aria="intro.aria">
                 <span class="hf-notch" aria-hidden="true"></span>
-                <span class="hf-boot" aria-hidden="true">USEED</span>
-                <span class="hf-glare" aria-hidden="true"></span>
+                
+                
                 <video class="meet-preview" data-src="assets/video/useed-reel-preview.mp4" poster="assets/img/stories/useed-reel.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
                 <span class="hf-play" aria-hidden="true"><i class="fa-solid fa-play"></i> 1:03</span>
               </button></div>
@@ -212,25 +232,15 @@
             <div class="ab-stat"><span class="ab-ic" aria-hidden="true"><i class="fa-solid fa-handshake"></i></span><span class="stat-num" data-count="26" data-suffix="+">26+</span><span class="stat-label" data-i18n="about.statL3">Brands &amp; creators</span></div>
           </div>
         </div>
-
-        <div class="ab-services reveal">
-          <span class="ab-svc-label" data-i18n="about.wid">What I do</span>
-          <article class="ab-svc"><span class="ab-svc-ic" aria-hidden="true"><i class="fa-solid fa-video"></i></span><div><h3 data-i18n="wid.shoot">Shoot</h3><p data-i18n="wid.shootTags">Events · Podcasts · Reels</p></div></article>
-          <article class="ab-svc"><span class="ab-svc-ic" aria-hidden="true"><i class="fa-solid fa-scissors"></i></span><div><h3 data-i18n="wid.edit">Edit</h3><p data-i18n="wid.editTags">Long-form · Reels</p></div></article>
-          <article class="ab-svc"><span class="ab-svc-ic" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span><div><h3 data-i18n="wid.create">Publish</h3><p data-i18n="wid.createTags">Ad campaigns available</p></div></article>
-        </div>
-
-
-
-        <h3 class="sub-head reveal" id="education" data-i18n="edu.title">Education</h3>
-        <p class="section-sub reveal" data-i18n="edu.desc">Computer Science graduate, class of 2025.</p>
-
-        <article class="edu-feature reveal">
+        <article class="edu-feature ab-edu reveal" id="education">
           <figure class="edu-feature-media">
-            <img decoding="async" src="assets/img/graduation.jpg" alt="Youssef Elsayed receiving his Computer Science degree — class of 2025" loading="lazy" width="1500" height="1001">
+            <button class="edu-media-play" type="button" data-video-local="assets/video/grad-day.mp4" data-poster="assets/img/graduation.jpg" aria-label="Play: graduation day video">
+              <img decoding="async" src="assets/img/graduation.jpg" alt="Youssef Elsayed receiving his Computer Science degree — class of 2025" loading="lazy" width="1500" height="1001">
+              <span class="edu-play-ic" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+            </button>
             <figcaption class="honor-badge" data-i18n="edu.year">CLASS OF 2025</figcaption>
           </figure>
-          <div class="edu-feature-copy">
+          <div class="edu-feature-copy"><span class="ab-edu-label" data-i18n="edu.title">Education</span>
             <div class="edu-top">
               <span class="edu-icon"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span>
               <span class="edu-year" data-i18n="edu.photoTag">GRADUATION</span>
@@ -261,30 +271,83 @@
       </div>
     </section>
 
-    <section class="section" id="work">
+    <section class="section v2-sec" id="services">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="work.title">Selected work</h2>
-          <a class="link-arrow" href="https://www.youtube.com/@Useedx" target="_blank" rel="noopener">
-            <span data-i18n="work.all">All work on YouTube</span>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>
-          </a>
+        <div class="v2-head reveal">
+          <span class="v2-kick">02 · SERVICES</span>
+          <h2 data-i18n="svc.title">What I can do for your company</h2>
         </div>
-        <p class="section-sub reveal" data-i18n="work.sub">Selected videos from 300M+ views.</p>
-
-        <div class="dom reveal">
-          <div class="dom-head">
-            <span class="dom-kicker" data-i18n="dom.kicker">FIELDS</span>
-            <h3 data-i18n="dom.title">Fields I've worked in</h3>
+        <ul class="sv4 reveal">
+            <li class="sv4-item"><span class="sv4-ic" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span><div><h3 data-i18n="svc.t1">Creative ideas</h3><p data-i18n="svc.d1">Developing the content idea from zero: angle, message and script, serving the brand's goal.</p></div></li>
+            <li class="sv4-item"><span class="sv4-ic" aria-hidden="true"><i class="fa-solid fa-camera"></i></span><div><h3 data-i18n="svc.t2">Photo &amp; video shoots</h3><p data-i18n="svc.d2">Professional shoots on location or in studio, with considered lighting and angles, ready for every platform.</p></div></li>
+            <li class="sv4-item"><span class="sv4-ic" aria-hidden="true"><i class="fa-solid fa-film"></i></span><div><h3 data-i18n="svc.t3">Video editing</h3><p data-i18n="svc.d3">Clean, fast-paced edits, color and sound correction, delivered ready to publish in any size.</p></div></li>
+            <li class="sv4-item"><span class="sv4-ic" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span><div><h3 data-i18n="svc.t4">Ad campaign creation</h3><p data-i18n="svc.d4">A full campaign from idea to execution: a hero ad and short cuts for each platform, one visual identity.</p></div></li>
+        </ul>
+        <div class="sv-process reveal"><span class="sv-process-label" data-i18n="svc.how">How we work</span><ol class="steps-grid sv-steps">
+          <li class="step"><span class="service-num">01</span><h3 data-i18n="process.step1t">Brief</h3><p data-i18n="process.step1d">You tell me what you need and what the video should achieve.</p></li>
+          <li class="step"><span class="service-num">02</span><h3 data-i18n="process.step2t">Editing</h3><p data-i18n="process.step2d">Best clips, a strong opening, tight pacing.</p></li>
+          <li class="step"><span class="service-num">03</span><h3 data-i18n="process.step3t">Finishing</h3><p data-i18n="process.step3d">Sound, music, color, subtitles, motion.</p></li>
+          <li class="step"><span class="service-num">04</span><h3 data-i18n="process.step4t">Delivery</h3><p data-i18n="process.step4d">Final check, your notes applied, ready to post.</p></li>
+            </ol></div>
+        <div class="ai-wrap ai-wrap-compact reveal" id="ai">
+          <div class="ai-text">
+            <span class="ai-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i18n="ai.kicker">AI · NEW SKILLSET</span></span>
+            <h2 id="aiTitle" class="ai-h" data-i18n-html="ai.titleH">AI is part of<br><em>my toolkit.</em></h2>
+            <ol class="ai-points">
+              <li data-i18n="ai.desc3">I studied how AI works in my Computer Science degree, so I keep up with where content is heading.</li>
+              <li data-i18n="ai.desc1">I build scenes and characters with AI.</li>
+              <li data-i18n="ai.desc2">I use AI to speed up the edit.</li>
+            </ol>
+            <div class="ai-promo">
+              <span class="ai-glow" aria-hidden="true"></span>
+              <div class="ai-bar"><i></i><i></i><i></i><span>useed.ai — generate</span></div>
+              <div class="ai-prompt"><span class="ai-caret">›</span><span class="ai-type" data-text="empty apartment room, fully furnished in a modern style, photorealistic interior render"></span><span class="ai-cursor"></span></div>
+            </div>
           </div>
-          <div class="dom-grid">
-            <a class="dom-card" href="#more-work" data-more-work="realestate" style="--c: #f2b51c"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 10h.01M15 10h.01"/></svg></span><strong data-i18n="dom.re">Real estate</strong><span class="dom-go" aria-hidden="true">→</span></a>
-            <a class="dom-card" href="#more-work" data-more-work="all" style="--c: #7aa7ff"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0L5 7zM19 7l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg></span><strong data-i18n="dom.legal">Legal</strong><span class="dom-go" aria-hidden="true">→</span></a>
-            <a class="dom-card" href="#more-work" data-more-work="entertainment" style="--c: #ff5cc8"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg></span><strong data-i18n="dom.ent">Entertainment</strong><span class="dom-go" aria-hidden="true">→</span></a>
-            <a class="dom-card" href="#more-work" data-more-work="science" style="--c: #7ee2a8"><span class="dom-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7 15h10"/></svg></span><strong data-i18n="dom.sci">Science &amp; awareness</strong><span class="dom-go" aria-hidden="true">→</span></a>
+          <div class="ai-pair">
+            <div class="ai-mosaic" id="aiMosaic">
+              <div class="ai-tile ai-tile-main" role="button" tabindex="0" data-ai="assets/video/ai/arrow.mp4" aria-label="Play AI clip 1, enlarge">
+                <video data-src="assets/video/ai/arrow.mp4" poster="assets/img/ai/arrow.jpg" muted loop playsinline preload="none"></video>
+                <span class="ai-tile-chip" data-i18n="ai.gen">AI-generated</span>
+                <span class="ai-tile-ic" aria-hidden="true"><i class="fa-solid fa-expand"></i></span>
+              </div>
+              <div class="ai-tile" role="button" tabindex="0" data-ai="assets/video/ai/finish.mp4" aria-label="Play AI clip 2, enlarge">
+                <video data-src="assets/video/ai/finish.mp4" poster="assets/img/ai/finish.jpg" muted loop playsinline preload="none"></video>
+              </div>
+              <div class="ai-tile" role="button" tabindex="0" data-ai="assets/video/ai/joker.mp4" aria-label="Play AI clip 3, enlarge">
+                <video data-src="assets/video/ai/joker.mp4" poster="assets/img/ai/joker.jpg" muted loop playsinline preload="none"></video>
+              </div>
+              <div class="ai-tile" role="button" tabindex="0" data-ai="assets/video/ai/rahaf.mp4" aria-label="Play AI clip 4, enlarge">
+                <video data-src="assets/video/ai/rahaf.mp4" poster="assets/img/ai/rahaf.jpg" muted loop playsinline preload="none"></video>
+              </div>
+              <div class="ai-tile" role="button" tabindex="0" data-ai="assets/video/ai/simsim.mp4" aria-label="Play AI clip 5, enlarge">
+                <video data-src="assets/video/ai/simsim.mp4" poster="assets/img/ai/simsim.jpg" muted loop playsinline preload="none"></video>
+              </div>
+            </div>
+            <div class="ba ba-pair">
+              <div class="ba-stage" id="baStage" style="--p: 50%">
+                <video class="ba-after" data-src="assets/video/ai/room-after.mp4" poster="assets/img/ai/room-after.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+                <div class="ba-before-clip"><video class="ba-before" data-src="assets/video/ai/room-beffore.mp4" poster="assets/img/ai/room-beffore.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+                <span class="ba-label ba-label-chip" data-i18n="ba.title">Try furnishing the room yourself</span>
+                <span class="ba-tag ba-tag-b" data-i18n="ba.before">Before</span>
+                <span class="ba-tag ba-tag-a" data-i18n="ba.after">After</span>
+                <div class="ba-handle" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+                <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Before / after slider" data-i18n-aria="ba.aria">
+                <span class="ba-hint" data-i18n="ba.hint">Drag ↔</span>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section class="section v2-sec" id="work">
+      <div class="container">
+        <div class="v2-head reveal">
+          <span class="v2-kick">03 · WORK</span>
+          <h2 data-i18n="work.titleV2">Selected work</h2>
+          <p data-i18n="work.sub">Selected videos from 300M+ views.</p>
+        </div>
         <article class="cs cs-anim reveal" aria-labelledby="csTitle">
           <header class="cs-head">
             <span class="cs-tag">CASE STUDY · 01</span>
@@ -317,7 +380,6 @@
             <li class="cs-result"><span>=</span><div><strong>11.4M</strong><p data-i18n="cs.w4">A wild spread, and an audience that watched to the end.</p></div></li>
           </ol>
         </article>
-
         <div class="reels-block reveal">
           <div class="reels-intro">
             <h3 class="reels-title" data-i18n="work.reelsTitle">Reels</h3>
@@ -416,7 +478,6 @@
           </div>
           </div>
         </div>
-
         <div class="lf-head reveal">
           <h3 class="sub-head work-sub-head" data-i18n="work.longTitle">Long-form videos</h3>
           <p class="lf-sub"><strong data-count="100" data-suffix="+">100+</strong> <span data-i18n="work.longSub">long-form videos produced. Here are five of them.</span></p>
@@ -485,77 +546,54 @@
 
         </div>
         <div class="mw-cta reveal">
-          <button class="mw-btn" type="button" data-more-work="all">
-            <span class="mw-btn-stack" aria-hidden="true"><img src="assets/img/work/w05.jpg" alt=""><img src="assets/img/work/w14.jpg" alt=""><img src="assets/img/work/w09.jpg" alt=""></span>
-            <span class="mw-btn-txt"><strong data-i18n="wk.more">See more work</strong><small><b>+500</b> <span data-i18n="wk.moreSub2">videos delivered</span></small></span>
-            <span class="mw-btn-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </button>
-        </div>
-
-
-      </div>
-    </section>
-
-    <section class="section ai-sec" id="ai" aria-labelledby="aiTitle">
-      <div class="container">
-        <div class="ai-wrap reveal">
-          <div class="ai-text">
-            <span class="ai-kicker"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.6L19.5 9l-5.7 1.6L12 16l-1.8-5.4L4.5 9l5.7-1.4z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span data-i18n="ai.kicker">AI · NEW SKILLSET</span></span>
-            <h2 id="aiTitle" class="ai-h" data-i18n-html="ai.titleH">AI is part of<br><em>my toolkit.</em></h2>
-            <p data-i18n="ai.desc">I build scenes and characters with AI and use it to speed up the edit. I also studied how AI works in my Computer Science degree, so I keep up with where content is heading.</p>
-            <ul class="ai-pts">
-              <li><span>01</span><b data-i18n="ai.c1">AI scenes &amp; animation</b></li>
-              <li><span>02</span><b data-i18n="ai.c2">Faster post-production</b></li>
-              <li><span>03</span><b data-i18n="ai.c3">Studied AI at university</b></li>
-            </ul>
-          </div>
-          <div class="ai-demo" aria-hidden="true">
-            <span class="ai-glow"></span>
-            <div class="ai-win">
-              <div class="ai-bar"><i></i><i></i><i></i><span>useed.ai — generate</span></div>
-              <div class="ai-prompt"><span class="ai-caret">›</span><span class="ai-type" data-text="low-poly character walking through Cairo at night, PS1 style, cinematic"></span><span class="ai-cursor"></span></div>
-              <div class="ai-frames">
-                <div class="ai-frame"><img src="assets/img/stories/useed-reel.jpg" alt=""></div>
-                <div class="ai-frame"><img src="assets/img/work/w09.jpg" alt=""></div>
-                <div class="ai-frame"><img src="assets/img/stories/story-digital-creator.jpg" alt=""></div>
-                <div class="ai-frame"><img src="assets/img/work/w04.jpg" alt=""></div>
-              </div>
-              <div class="ai-status"><span class="ai-spin"></span><span class="ai-st" data-i18n="ai.gen">Generating scenes…</span><b class="ai-pct">0%</b></div>
+          <div class="arc">
+            <button class="arc-main" type="button" data-more-work="all">
+              <span class="arc-shots" aria-hidden="true">
+                <img src="assets/img/work/w05.jpg" alt="" loading="lazy" decoding="async">
+                <img src="assets/img/work/w14.jpg" alt="" loading="lazy" decoding="async">
+                <img src="assets/img/work/w09.jpg" alt="" loading="lazy" decoding="async">
+                <img src="assets/img/work/w01.jpg" alt="" loading="lazy" decoding="async">
+              </span>
+              <span class="arc-txt">
+                <strong data-i18n="wk.moreV2">Dig into the archive</strong>
+                <small><b class="mw-count" data-count="500" data-suffix="+">0+</b> <span data-i18n="wk.moreSub2">videos delivered</span></small>
+              </span>
+              <span class="arc-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </button>
+            <div class="arc-chips">
+              <button class="arc-chip" type="button" data-more-work="realestate" data-i18n="wk.cat.realestate">Real estate</button>
+              <button class="arc-chip" type="button" data-more-work="entertainment" data-i18n="wk.cat.entertainment">Entertainment</button>
+              <button class="arc-chip" type="button" data-more-work="science" data-i18n="wk.cat.science">Science &amp; awareness</button>
+              <button class="arc-chip" type="button" data-more-work="ads" data-i18n="wk.cat.ads">Ads &amp; campaigns</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="clients">
+    <section class="section v2-sec" id="clients">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="clients.title">Creators who trusted me</h2>
-        </div>
-        <p class="section-sub reveal" data-i18n="clients.desc">Channels with millions of subscribers handed me their footage.</p>
-
-        <div class="creator-grid">
-          <a class="creator reveal" href="https://www.youtube.com/@Dyl3r" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/dyler.jpg" alt="Dyler" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>DYLER</strong><span class="cr-stat"><span class="cr-num" data-count="8" data-prefix="+" data-suffix="M">+8M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@the_horror" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/the-horror.jpg" alt="The Horror" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>THE HORROR</strong><span class="cr-stat"><span class="cr-num" data-count="6.57" data-prefix="+" data-suffix="M">+6.57M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@POWR-Esports" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/powr.jpg" alt="POWR eSports" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>POWR eSports | باور</strong><span class="cr-stat"><span class="cr-num" data-count="6" data-prefix="+" data-suffix="M">+6M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@Moskooo" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/moskoo.jpg" alt="MOSKOO" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>MOSKOO</strong><span class="cr-stat"><span class="cr-num" data-count="1.86" data-prefix="+" data-suffix="M">+1.86M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@AG." target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/ag.jpg" alt="AG Abdullah" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>AG l عبدالله</strong><span class="cr-stat"><span class="cr-num" data-count="129" data-prefix="+" data-suffix="K">+129K</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@Useedx" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/useed.jpg" alt="Useed" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Useed (ME)</strong><span class="cr-stat"><span class="cr-num" data-count="50" data-prefix="+" data-suffix="K">+50K</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
-          <a class="creator reveal" href="https://www.youtube.com/@KaiGreeneOfficial" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/kai-greene.png" alt="Kai Greene" loading="lazy" width="377" height="320"><span class="cr-txt"><strong>Kai Greene</strong><span class="cr-stat"><span class="cr-num" data-count="7.3" data-prefix="+" data-suffix="M">+7.3M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
-          <a class="creator reveal" href="https://www.instagram.com/nairaakamal/?hl=en" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/naira-kamal.jpg" alt="Naira Kamal" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Naira Kamal</strong><span class="cr-stat"><span class="cr-num" data-count="3.6" data-prefix="+" data-suffix="M">+3.6M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
-          <a class="creator reveal" href="https://www.snapchat.com/@rahf.qahtani" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/rahaf-alqahtani.jpg?v=1" alt="Rahaf Alqahtani" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Rahaf Alqahtani</strong><span class="cr-stat"><span class="cr-num" data-count="6" data-prefix="+" data-suffix="M">+6M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
-          <a class="creator reveal" href="https://banaatfc.com/" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/banaat-fc.jpg" alt="Banaat FC" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Banaat FC</strong><span class="cr-stat"><span class="cr-unit" data-i18n="role.r11">Women's Football Club</span></span></span></a>
-        </div>
-
-        <div class="brand-wall">
-          <div class="brand-copy reveal">
-            <span class="brand-eyebrow" data-i18n="brand.eyebrow">Brand partnerships</span>
-            <h3 data-i18n="brand.wallTitle">Brands that trusted me</h3>
-            <p data-i18n="brand.wallDesc">Campaigns, launches and events, shot and edited end to end.</p>
-            <a class="btn btn-outline" href="#contact" data-i18n="brand.cta">Start a project</a>
+        <div class="clients-row reveal">
+          <div class="clients-left">
+            <div class="v2-head">
+              <span class="v2-kick">04 · CLIENTS</span>
+              <h2 data-i18n="clients.titleV2">Clients, in their own words</h2>
+              <p data-i18n="clients.descV2">Channels with millions of subscribers and brands across the region.</p>
+            </div>
+            <div class="creator-grid creator-grid-v2">
+            <a class="creator" href="https://www.youtube.com/@Dyl3r" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/dyler.jpg" alt="Dyler" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>DYLER</strong><span class="cr-stat"><span class="cr-num" data-count="8" data-prefix="+" data-suffix="M">+8M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
+            <a class="creator" href="https://www.youtube.com/@the_horror" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/the-horror.jpg" alt="The Horror" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>THE HORROR</strong><span class="cr-stat"><span class="cr-num" data-count="6.57" data-prefix="+" data-suffix="M">+6.57M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
+            <a class="creator" href="https://www.youtube.com/@POWR-Esports" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/powr.jpg" alt="POWR eSports" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>POWR eSports | باور</strong><span class="cr-stat"><span class="cr-num" data-count="6" data-prefix="+" data-suffix="M">+6M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
+            <a class="creator" href="https://www.youtube.com/@Moskooo" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/moskoo.jpg" alt="MOSKOO" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>MOSKOO</strong><span class="cr-stat"><span class="cr-num" data-count="1.86" data-prefix="+" data-suffix="M">+1.86M</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
+            <a class="creator" href="https://www.youtube.com/@Useedx" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/useed.jpg" alt="Useed" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Useed (ME)</strong><span class="cr-stat"><span class="cr-num" data-count="50" data-prefix="+" data-suffix="K">+50K</span> <span class="cr-unit" data-i18n="cr.subs">subscribers</span></span></span></a>
+            <a class="creator" href="https://www.youtube.com/@KaiGreeneOfficial" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/kai-greene.png" alt="Kai Greene" loading="lazy" width="377" height="320"><span class="cr-txt"><strong>Kai Greene</strong><span class="cr-stat"><span class="cr-num" data-count="7.3" data-prefix="+" data-suffix="M">+7.3M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
+            <a class="creator" href="https://www.instagram.com/nairaakamal/?hl=en" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/naira-kamal.jpg" alt="Naira Kamal" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Naira Kamal</strong><span class="cr-stat"><span class="cr-num" data-count="3.6" data-prefix="+" data-suffix="M">+3.6M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
+            <a class="creator" href="https://www.snapchat.com/@rahf.qahtani" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/rahaf-alqahtani.jpg?v=1" alt="Rahaf Alqahtani" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Rahaf Alqahtani</strong><span class="cr-stat"><span class="cr-num" data-count="6" data-prefix="+" data-suffix="M">+6M</span> <span class="cr-unit" data-i18n="cr.fol">followers</span></span></span></a>
+            <a class="creator" href="https://banaatfc.com/" target="_blank" rel="noopener"><img decoding="async" src="assets/img/clients/banaat-fc.jpg" alt="Banaat FC" loading="lazy" width="560" height="560"><span class="cr-txt"><strong>Banaat FC</strong><span class="cr-stat"><span class="cr-unit" data-i18n="role.r11">Women's Football Club</span></span></span></a>
+            </div>
           </div>
-
-          <div class="brand-marquee">
+          <div class="clients-right">
+          <div class="brand-marquee brand-marquee-v2">
             <div class="brand-col">
               <div class="brand-item"><img loading="lazy" src="assets/img/logos/snickers.png" alt="Snickers" decoding="async" width="440" height="240"></div>
               <div class="brand-item"><img loading="lazy" src="assets/img/logos/burger-king.png" alt="Burger King" decoding="async" width="440" height="240"></div>
@@ -590,16 +628,9 @@
               <div class="brand-item" aria-hidden="true"><img loading="lazy" src="assets/img/logos/al-rabie.png" alt="" decoding="async" width="440" height="240"></div>
             </div>
           </div>
+          </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="feedback">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="feedback.title">In their words</h2>
-        </div>
-        <p class="section-sub reveal" data-i18n="feedback.desc">Real reactions, shared with permission.</p>
+        <div class="v2-sub reveal" id="feedback"><h3 data-i18n="feedback.title">In their words</h3></div>
         <div class="fb-slider reveal">
         <div class="fb-row" id="fbTrack">
           <button class="fb-tile fb-feat" type="button" data-video="7x-UpE_FesQ" aria-label="Play Aboflah reaction">
@@ -660,16 +691,8 @@
             </span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="recognition">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="rec.title">Awards &amp; recognition</h2>
-        </div>
-        <p class="section-sub reveal" data-i18n="rec.desc">Picked by juries and ministries, not just clients.</p>
-        <div class="honor-grid">
+        <div class="v2-sub reveal" id="experience"><h3 data-i18n="expv2.title">Awards &amp; experience</h3><p class="v2-sub-desc" data-i18n="expv2.desc">Picked by juries and ministries, trusted by companies.</p></div>
+        <div id="recognition"><div class="honor-grid">
         <article class="honor-card reveal">
           <figure class="honor-media">
             <img decoding="async" src="assets/img/achieve/youth-green-reels.jpg" alt="Youth Green Reels closing ceremony — Top 10 winners" loading="lazy" width="1280" height="960">
@@ -711,17 +734,7 @@
             </div>
           </div>
         </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experience">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="exp.title">My journey</h2>
-        </div>
-        <p class="section-sub reveal" data-i18n="exp.desc">From teaching design in Saudi Arabia to cutting for the region's biggest channels.</p>
-
+        </div></div>
         <div class="tl reveal">
           <span class="tl-hint" aria-hidden="true"><span data-i18n="exp.swipe">Swipe</span> <i class="fa-solid fa-arrow-right-long"></i></span>
           <ol class="tl-track" id="tlTrack" tabindex="0">
@@ -784,25 +797,10 @@
       </div>
     </section>
 
-    <section class="section" id="process">
+    <section class="section v2-sec" id="contact">
       <div class="container">
-        <div class="section-head reveal">
-          <h2 data-i18n="process.title">How I work</h2>
-        </div>
-        <p class="section-sub reveal" data-i18n="process.desc">From brief to delivery.</p>
-
-
-        <div class="process-split">
-          <div>
-            <ol class="steps-grid">
-          <li class="step reveal"><span class="service-num">01</span><h3 data-i18n="process.step1t">Brief</h3><p data-i18n="process.step1d">You tell me what you need and what the video should achieve.</p></li>
-          <li class="step reveal"><span class="service-num">02</span><h3 data-i18n="process.step2t">Editing</h3><p data-i18n="process.step2d">Best clips, a strong opening, tight pacing.</p></li>
-          <li class="step reveal"><span class="service-num">03</span><h3 data-i18n="process.step3t">Finishing</h3><p data-i18n="process.step3d">Sound, music, color, subtitles, motion.</p></li>
-          <li class="step reveal"><span class="service-num">04</span><h3 data-i18n="process.step4t">Delivery</h3><p data-i18n="process.step4d">Final check, your notes applied, ready to post.</p></li>
-            </ol>
-          </div>
-          <div class="process-faq">
-            <h3 class="faq-title reveal" data-i18n="process.faqTitle">Questions I often get asked</h3>
+        <details class="v2-faq reveal">
+          <summary><span data-i18n="process.faqTitle">Questions I often get asked</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
           <ul class="faq-list">
             <li class="faq-item open">
               <button class="faq-btn" aria-expanded="true" aria-controls="faq1"><span data-i18n="process.q1">How does a project start?</span><span class="faq-icon" aria-hidden="true"><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 6h9"/><path class="v" d="M6 1.5v9"/></svg></span></button>
@@ -825,15 +823,9 @@
               <div class="faq-panel" id="faq5"><div class="faq-inner" data-i18n="process.a5">It depends on shoot length, number and length of videos, edit complexity and deadline. Per project or monthly packages, with a clear quote after a short call.</div></div>
             </li>
           </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section bts-sec" id="bts">
-      <div class="container">
-        <div class="bts reveal" id="stories">
-          <div class="bts-divider"><span data-i18n="stories.eyebrow">Behind the scenes</span></div>
+        </details>
+        <div class="bts bts-pop reveal" id="stories">
+          <div class="bts-divider"><span class="bts-divider-ic" aria-hidden="true"><i class="fa-solid fa-circle-play"></i></span><span data-i18n="stories.eyebrow">Behind the scenes</span></div>
           <div class="bts-body">
             <p class="bts-note" data-i18n="stories.sub">Tap a story to watch.</p>
           <div class="bts-row">
@@ -864,11 +856,17 @@
           </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="contact">
-      <div class="container">
+        <div class="travel-line reveal" id="travel">
+          <span class="pp" aria-hidden="true">
+            <span class="pp-book">
+              <span class="pp-cover">
+                <img class="pp-img" src="assets/img/egypt-passport-cover.svg" alt="" loading="lazy" width="60" height="85">
+              </span>
+            </span>
+            <span class="pp-plane"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+          </span>
+          <p data-i18n-html="travel.lineV2">Based in Egypt. <strong>Passport ready, open to travel or relocate</strong> to the UAE, Saudi Arabia and the Gulf.</p>
+        </div>
         <div class="cta reveal">
           <span class="avail-pill"><span class="pulse-dot"></span><span data-i18n="contact.avail">Available for new projects</span></span>
           <h2 data-i18n="contact.title">So, what are we creating?</h2>
@@ -881,8 +879,7 @@
               <i class="fa-solid fa-envelope" aria-hidden="true"></i><span data-i18n="cta.mail">Send an email</span>
             </a>
           </div>
-          <ul class="cta-facts" id="travel">
-            <li><i class="fa-solid fa-plane" aria-hidden="true"></i><span data-i18n="travel.c1">Ready to travel, full kit included</span></li>
+          <ul class="cta-facts" id="ctaFacts">
             <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i><span data-i18n="contact.meta">Military service completed</span></li>
             <li><i class="fa-solid fa-laptop" aria-hidden="true"></i><span data-i18n="travel.c3">Remote editing, any time zone</span></li>
           </ul>
@@ -971,9 +968,10 @@
         </div>
         <button class="mw-close" type="button" data-mw-close aria-label="Close" data-i18n-aria="wk.close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
+      <div class="wk-tabs mw-tabs" id="mwTabs" role="tablist"></div>
       <div class="mw-scroll">
-        <div class="mw-rows" id="mwRows"></div>
-        <div class="wk-grid" id="wkGrid" hidden>
+        <p class="mw-empty" id="mwEmpty" hidden data-i18n="wk.empty">Nothing in this category yet.</p>
+        <div class="wk-grid mw-grid" id="wkGrid">
           <article class="wk-card is-wide" data-cats="realestate">
             <button class="card-media" type="button" data-local="assets/video/work/w01.mp4" data-poster="assets/img/work/w01.jpg" data-wide="1" aria-label="Play video">
               <img src="assets/img/work/w01.jpg" alt="" loading="lazy" decoding="async">
@@ -1129,7 +1127,7 @@
 
   <button class="story-dock" id="storyDock" type="button" aria-label="Watch my stories">
     <span class="story-dock-ring">
-      <img decoding="async" loading="lazy" src="assets/img/stories/avatar.jpg" alt="Youssef Elsayed — Useed" width="200" height="200">
+      <img decoding="async" loading="lazy" src="assets/img/stories/bts-avatar.jpg" alt="Youssef Elsayed — Useed" width="200" height="200">
     </span>
     <span class="story-dock-label" data-i18n="stories.dock">Behind the scenes</span>
   </button>
@@ -1139,7 +1137,7 @@
     <div class="story-stage" role="dialog" aria-modal="true" aria-label="Stories">
       <div class="story-progress" id="storyProgress" aria-hidden="true"></div>
       <div class="story-top">
-        <span class="story-ava"><img decoding="async" loading="lazy" src="assets/img/stories/avatar.jpg" alt="" width="200" height="200"></span>
+        <span class="story-ava"><img decoding="async" loading="lazy" src="assets/img/stories/bts-avatar.jpg" alt="" width="200" height="200"></span>
         <span class="story-user">
           <strong>Useed</strong>
           <span class="story-count" id="storyCount">1 / 3</span>
@@ -1168,8 +1166,8 @@
     </a>
   </div>
 
-  <script src="js/i18n.js?v=20261129f"></script>
-  <script src="js/main.js?v=20261129f"></script>
-  <script src="js/work.js?v=4"></script>
+  <script src="js/i18n-v2.js?v=20261129f"></script>
+  <script src="js/main-v2.js?v=20261129f"></script>
+  <script src="js/work-v2.js?v=4"></script>
 </body>
 </html>
