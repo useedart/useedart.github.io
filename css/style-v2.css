@@ -4636,3 +4636,57 @@ html[lang="ar"] #clients #experience h3 { line-height: 1.35; letter-spacing: 0; 
 #contact .bts-row.hs-more-start:not(.hs-more-end), #fbTrack.hs-more-start:not(.hs-more-end), #xpList.hs-more-start:not(.hs-more-end), #reelTrack.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
 html[dir="rtl"] #contact .bts-row.hs-more-end:not(.hs-more-start), html[dir="rtl"] #fbTrack.hs-more-end:not(.hs-more-start), html[dir="rtl"] #xpList.hs-more-end:not(.hs-more-start), html[dir="rtl"] #reelTrack.hs-more-end:not(.hs-more-start) { -webkit-mask-image: linear-gradient(to left, #000 82%, transparent); mask-image: linear-gradient(to left, #000 82%, transparent); }
 html[dir="rtl"] #contact .bts-row.hs-more-start:not(.hs-more-end), html[dir="rtl"] #fbTrack.hs-more-start:not(.hs-more-end), html[dir="rtl"] #xpList.hs-more-start:not(.hs-more-end), html[dir="rtl"] #reelTrack.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); }
+
+
+/* ===== Shorter page: awards + client messages become side-by-side swipe rows on small screens ===== */
+@media (max-width: 1099px) {
+  #recognition .honor-grid {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(250px, 44%); gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px;
+  }
+  #recognition .honor-grid::-webkit-scrollbar { display: none; }
+  #recognition .honor-grid .honor-card { scroll-snap-align: start; }
+  #recognition .honor-grid .honor-media { aspect-ratio: 16 / 10; }
+  #recognition .honor-grid .honor-copy { padding: 14px 16px 16px; }
+  #recognition .honor-grid .honor-copy h3 { font-size: 16.5px; }
+  #recognition .honor-grid .honor-copy p { font-size: 13px; line-height: 1.6; }
+}
+@media (max-width: 720px) { #recognition .honor-grid { grid-auto-columns: 74%; } }
+@media (max-width: 999px) {
+  .fbq-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(260px, 46%); gap: 10px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 2px;
+  }
+  .fbq-grid::-webkit-scrollbar { display: none; }
+  .fbq-card { scroll-snap-align: start; }
+}
+@media (max-width: 720px) { .fbq-grid { grid-auto-columns: 84%; } }
+#recognition .honor-grid.hs-more-end, .fbq-grid.hs-more-end { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent); mask-image: linear-gradient(to right, #000 84%, transparent); }
+#recognition .honor-grid.hs-more-start:not(.hs-more-end), .fbq-grid.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to left, #000 84%, transparent); mask-image: linear-gradient(to left, #000 84%, transparent); }
+#recognition .honor-grid.hs-more-start.hs-more-end, .fbq-grid.hs-more-start.hs-more-end { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent); }
+html[dir="rtl"] #recognition .honor-grid.hs-more-end:not(.hs-more-start), html[dir="rtl"] .fbq-grid.hs-more-end:not(.hs-more-start) { -webkit-mask-image: linear-gradient(to left, #000 84%, transparent); mask-image: linear-gradient(to left, #000 84%, transparent); }
+html[dir="rtl"] #recognition .honor-grid.hs-more-start:not(.hs-more-end), html[dir="rtl"] .fbq-grid.hs-more-start:not(.hs-more-end) { -webkit-mask-image: linear-gradient(to right, #000 84%, transparent); mask-image: linear-gradient(to right, #000 84%, transparent); }
+
+/* ===== Feedback tiles: clear "this is a video" play mark in the middle, with a soft pulse ===== */
+.fb-tile .fb-play {
+  top: 0; bottom: 26%; inset-inline: 0; margin: auto;
+  width: 54px; height: 54px; font-size: 18px; padding-inline-start: 3px;
+  background: var(--red-fill); box-shadow: 0 6px 22px rgba(0, 0, 0, .45); z-index: 1;
+}
+.fb-tile .fb-play::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .75); animation: fbPulse 2s ease-out infinite;
+}
+@keyframes fbPulse { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.7); opacity: 0; } }
+.fb-tile:hover .fb-play { transform: scale(1.1); }
+@media (prefers-reduced-motion: reduce) { .fb-tile .fb-play::before { animation: none; opacity: 0; } }
+
+/* ===== Mobile: a few more px back without removing anything ===== */
+@media (max-width: 720px) {
+  .edu-feature-media { aspect-ratio: 16 / 8; }
+  .creator { padding: 8px 10px; }
+  .creator-grid { gap: 6px; }
+  .clients-row { gap: 18px; }
+  .v2-sec > .container { padding-top: 16px; }
+  .v2-head { margin-bottom: 14px; }
+}

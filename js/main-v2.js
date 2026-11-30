@@ -430,7 +430,7 @@
   // horizontal rows: side arrows + a one-time "swipe" nudge so visitors know there is more
   (function () {
     const rtl = () => document.documentElement.dir === "rtl";
-    const rows = [["#fbTrack", true], ["#contact .bts-row", true], ["#xpList", false], ["#reelTrack", true]];
+    const rows = [["#fbTrack", true], ["#contact .bts-row", true], ["#xpList", false], ["#reelTrack", true], ["#recognition .honor-grid", false], [".fbq-grid", false]];
     rows.forEach(([sel, withBtns]) => {
       const track = document.querySelector(sel);
       if (!track || track.dataset.hs) return;
