@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Youssef Elsayed (Useed) — Real-Estate CV | Videographer &amp; Video Editor</title>
+<meta name="description" content="Real-estate CV of Youssef Elsayed (Useed) — videographer and video editor for Zada Developments, Aqari Alyoum and Arqa Group. One-man crew, Giza, Egypt. English and Arabic.">
+<link rel="canonical" href="https://useedart.github.io/cv-realestate.html">
+<link rel="alternate" hreflang="en" href="https://useedart.github.io/cv-realestate.html">
+<link rel="alternate" hreflang="ar" href="https://useedart.github.io/cv-realestate-ar.html">
+<link rel="alternate" hreflang="x-default" href="https://useedart.github.io/cv-realestate.html">
+<meta name="theme-color" content="#0c0e0e">
+<link rel="icon" href="assets/img/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Youssef Elsayed (Useed) — Real-Estate CV">
+<meta property="og:description" content="Real-estate videographer &amp; video editor — Zada, Aqari Alyoum, Arqa. One-man crew.">
+<meta property="og:url" content="https://useedart.github.io/cv-realestate.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+  /* pick the language before first paint: ?lang= / #ar → site choice → English */
+  (function () {
+    var l = null;
+    try { l = new URLSearchParams(location.search).get("lang"); } catch (e) {}
+    if (l !== "ar" && l !== "en") { var hh = (location.hash || "").replace("#", ""); if (hh === "ar" || hh === "en") l = hh; }
+    if (l !== "ar" && l !== "en") { try { l = localStorage.getItem("useed-lang"); } catch (e) {} }
+    if (l !== "ar") l = "en";
+    var h = document.documentElement;
+    h.lang = l; h.dir = l === "ar" ? "rtl" : "ltr";
+  })();
+</script>
+<style>
+  :root {
+    --ink: #1a1d1f;
+    --ink-strong: #0c0e0e;
+    --ink-soft: #2b3133;
+    --muted: #6b7275;
+    --red: #d61f26;
+    --line: #dfe3e4;
+    --paper: #ffffff;
+    --backdrop: #15181a;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--backdrop);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  html[lang="ar"] body { font-family: "IBM Plex Sans Arabic", "Noto Kufi Arabic", Tahoma, Arial, sans-serif; line-height: 1.7; }
+  a { color: inherit; }
+  .ltr { direction: ltr; unicode-bidi: isolate; white-space: nowrap; }
+
+  /* ---------- top bar ---------- */
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    background: rgba(12, 14, 14, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, .09);
+  }
+  .bar-end { display: flex; align-items: center; gap: 10px; }
+  .bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  .bar-back {
+    color: #f3f5f6;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .05);
+  }
+  .bar-back:hover { background: rgba(255, 255, 255, .12); }
+  html[dir="rtl"] .bar-back svg { transform: scaleX(-1); }
+  .bar-dl {
+    color: #fff;
+    background: var(--red);
+    border: 1px solid var(--red);
+  }
+  .bar-dl:hover { transform: translateY(-1px); }
+  .bar-share {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-weight: 600; font-size: 14px; line-height: 1.5;
+    font-family: inherit;
+    white-space: nowrap;
+    color: #f3f5f6;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .05);
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, transform .2s;
+  }
+  .bar-share:hover { background: rgba(255, 255, 255, .12); }
+  .bar-share:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .bar-share svg { width: 16px; height: 16px; flex: none; }
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    z-index: 20;
+    transform: translate(-50%, 14px);
+    max-width: calc(100vw - 32px);
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: #f3f5f6;
+    color: var(--ink-strong);
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .bar svg { width: 16px; height: 16px; flex: none; }
+
+  /* language switch */
+  .lang {
+    display: inline-flex;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .18);
+    background: rgba(255, 255, 255, .05);
+  }
+  .lang button {
+    appearance: none;
+    border: 0;
+    margin: 0;
+    min-width: 46px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(243, 245, 246, .72);
+    font: 600 13px/1.2 "Inter", Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+  }
+  .lang button[lang="ar"] { font-family: "IBM Plex Sans Arabic", "Noto Kufi Arabic", Tahoma, sans-serif; font-size: 13.5px; }
+  .lang button:hover { color: #fff; }
+  .lang button[aria-pressed="true"] { background: #f3f5f6; color: var(--ink-strong); }
+  .lang button:focus-visible, .bar a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+  /* ---------- paper ---------- */
+  .paper {
+    max-width: 880px;
+    margin: 26px auto 60px;
+    padding: 42px 46px 48px;
+    background: var(--paper);
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+  }
+
+  .name {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+    color: var(--ink-strong);
+  }
+  .role {
+    margin-top: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--red);
+  }
+  .tagline {
+    margin-top: 6px;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-strong);
+  }
+  .meta {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: #4a5052;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 0;
+  }
+  .meta a { text-decoration: none; }
+  .meta a:hover { color: var(--red); }
+  .meta i { font-style: normal; color: #c3c8ca; padding: 0 9px; }
+  .meta-break { flex-basis: 100%; height: 0; }
+  .rule { height: 2px; background: var(--ink-strong); margin: 16px 0 0; }
+
+  h2 {
+    margin: 26px 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--ink-strong);
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[lang="ar"] h2 { letter-spacing: 0; font-size: 15px; }
+  p { margin: 0; }
+  b { font-weight: 700; color: var(--ink-strong); }
+  .summary { color: var(--ink-soft); font-size: 15px; }
+
+  .job, .case { margin-top: 17px; }
+  .job:first-of-type { margin-top: 4px; }
+  .job-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+  .job-title { font-size: 16px; font-weight: 700; color: var(--ink-strong); }
+  .job-type { font-weight: 400; font-size: 14px; color: var(--muted); }
+  .job-when {
+    flex: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .02em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .case .job-when { color: var(--red); font-weight: 700; font-size: 14px; }
+  .job-org {
+    margin-top: 2px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--red);
+  }
+  ul { margin: 7px 0 0; padding: 0; list-style: none; }
+  li {
+    position: relative;
+    padding-inline-start: 16px;
+    margin-top: 5px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2px;
+    top: .66em;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--red);
+  }
+  html[lang="ar"] li::before { top: .8em; }
+
+  /* selected work */
+  .work { margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); }
+  .work-title { color: var(--red); font-weight: 600; text-decoration: none; }
+  .work-title:hover { text-decoration: underline; }
+  .work-link { margin-top: 1px; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+  .work-link a { text-decoration: none; }
+  .work-link a:hover { color: var(--red); }
+  .work-more { margin-top: 14px; font-size: 14.5px; color: var(--ink-soft); }
+  .work-more a { color: var(--red); font-weight: 700; text-decoration: none; }
+
+  /* skills */
+  .skill { margin-top: 6px; font-size: 14.5px; color: var(--ink-soft); }
+  .skill:first-of-type { margin-top: 2px; }
+  .skill span { color: var(--red); font-weight: 600; }
+
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 34px;
+  }
+  .kv { margin-top: 5px; font-size: 14.5px; color: var(--ink-soft); }
+
+  .foot {
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .foot a { color: var(--red); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  /* ---------- phones ---------- */
+  @media screen and (max-width: 720px) {
+    .paper { margin: 14px auto 40px; padding: 26px 20px 30px; border-radius: 10px; }
+    .name { font-size: 27px; }
+    .role { font-size: 14.5px; }
+    .tagline { font-size: 13.5px; }
+    .meta { font-size: 12.5px; flex-direction: column; align-items: flex-start; gap: 3px; }
+    .meta i, .meta-break { display: none; }
+    .job-top { flex-direction: column; gap: 1px; }
+    .job-when { font-size: 12.5px; }
+    .job-title { font-size: 15px; }
+    .two { grid-template-columns: 1fr; gap: 0; }
+    h2 { margin: 22px 0 9px; }
+    .bar { padding: 10px 12px; gap: 8px; }
+    .bar-end { gap: 8px; }
+    .bar a { padding: 8px 12px; font-size: 13px; }
+    .lang button { min-width: 40px; padding: 6px 10px; }
+  }
+  @media screen and (max-width: 480px) {
+    .bar a { padding: 8px 10px; gap: 6px; }
+    .bar-back .lbl-long { display: none; }
+    .bar-share { padding: 8px 10px; }
+    .bar-share .share-lbl { display: none; }
+  }
+  @media screen and (min-width: 481px) {
+    .bar-back .lbl-short { display: none; }
+  }
+
+  /* ---------- printing / save as PDF ---------- */
+  @page { size: A4; margin: 13mm 14mm 12mm; }
+  @media print {
+    body { background: #fff; line-height: 1.46; }
+    html[lang="ar"] body { line-height: 1.6; }
+    .bar, .foot, .toast { display: none; }
+    .paper {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      font-size: 9.6pt;
+    }
+    .name { font-size: 23pt; }
+    .role { font-size: 10.6pt; margin-top: 3px; }
+    .tagline { font-size: 9.6pt; margin-top: 3px; }
+    .meta { font-size: 8.6pt; margin-top: 6px; }
+    .meta i { padding: 0 6px; }
+    .rule { margin-top: 10px; }
+    h2 { margin: 14px 0 6px; font-size: 8.4pt; padding-bottom: 4px; }
+    html[lang="ar"] h2 { font-size: 10pt; }
+    .summary, li, .kv, .work, .work-more, .skill { font-size: 9.4pt; }
+    .work-link { font-size: 8pt; }
+    .job-title { font-size: 10pt; }
+    .job-type { font-size: 8.8pt; }
+    .job-when { font-size: 8.4pt; }
+    .case .job-when { font-size: 8.8pt; }
+    .job-org { font-size: 9pt; margin-top: 1px; }
+    .job, .case, .work { margin-top: 8px; page-break-inside: avoid; }
+    .job:first-of-type { margin-top: 2px; }
+    ul { margin-top: 3px; }
+    li { margin-top: 2px; padding-inline-start: 11px; }
+    li::before { inset-inline-start: 1px; width: 3px; height: 3px; }
+    .skill { margin-top: 3px; }
+  }
+@media print { .pb { break-before: page; page-break-before: always; } }
+</style>
+</head>
+<body>
+
+  <nav class="bar">
+    <a class="bar-back" href="https://useedart.github.io/realestate.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span data-lang="en"><span class="lbl-long">Back to real-estate portfolio</span><span class="lbl-short">Real estate</span></span>
+      <span data-lang="ar" hidden><span class="lbl-long">رجوع للبورتفوليو العقاري</span><span class="lbl-short">العقارات</span></span>
+    </a>
+    <div class="bar-end">
+      <div class="lang" role="group" aria-label="Language / اللغة">
+        <button type="button" data-set-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="ar" lang="ar" aria-pressed="false">عربي</button>
+      </div>
+      <button type="button" class="bar-share" id="cvShare" aria-label="Copy CV link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>
+        <span class="share-lbl"><span data-lang="en">Share</span><span data-lang="ar" hidden>مشاركة</span></span>
+      </button>
+      <a class="bar-dl" id="cvDownload" href="assets/Youssef_Elsayed_RealEstate_CV.pdf" download="Youssef-Elsayed-RealEstate-CV-EN.pdf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        <span data-lang="en">PDF</span><span data-lang="ar" hidden>PDF</span>
+      </a>
+    </div>
+  </nav>
+  <div class="toast" id="cvToast" role="status" aria-live="polite"></div>
+
+  <!-- =========================== ENGLISH =========================== -->
+  <main class="paper" data-lang="en" lang="en" dir="ltr">
+
+    <header>
+      <div class="name">Youssef Elsayed</div>
+      <div class="role">Real-Estate Videographer &amp; Video Editor — One-Man Crew</div>
+      <div class="tagline">Based in Egypt · available full-time and ready to relocate, passport ready.</div>
+      <div class="meta">
+        <span>Giza, Egypt</span><i>|</i><span>Age: 23</span><i>|</i><a href="tel:+201142256322">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com">youssefelsayedmp4@gmail.com</a>
+        <span class="meta-break"></span>
+        <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener">linkedin.com/in/iuseedx</a><i>|</i><a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a>
+      </div>
+      <div class="rule"></div>
+    </header>
+
+    <h2>Profile</h2>
+    <p class="summary">Real-estate videographer and video editor. For the last two years I have made marketing video for Egyptian developers — in-house at <b>Zada Developments</b> and <b>Aqari Alyoum</b>, and on contract with <b>Arqa Group</b>. I work as a one-man crew: the idea, the shoot, directing presenters, professional editing, motion graphics for maps and specs, sound and delivery. Behind it are <b>5+ years</b> of editing, <b>300M+ views</b> across my wider work, and a BSc in Computer Science.</p>
+
+    <h2>Real-Estate Experience</h2>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Photographer &amp; Video Editor <span class="job-type">— Full-time</span></span><span class="job-when">Mar 2025 — Present</span></div>
+      <div class="job-org">Zada Developments — Cairo, Egypt</div>
+      <ul>
+        <li>Lead photography and video for the marketing department: unit tours, Lake Yard campaigns (clinic units, location videos) and sales-team reels.</li>
+        <li>Covered <b>Mega Property Expo</b> for Zada — booth coverage and expo invitation reels.</li>
+        <li>Own the full cycle — filming, stills and post-production — keeping every asset on campaign goals and brand identity.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Videographer &amp; Video Editor <span class="job-type">— Full-time</span></span><span class="job-when">Mar 2025 — Present</span></div>
+      <div class="job-org">Aqari Alyoum Development — Cairo, Egypt</div>
+      <ul>
+        <li>Shoot and edit marketing content for one of Egypt's leading real-estate developers, including construction-update videos for its buildings in Hadayek El Ahram.</li>
+        <li>Produced <b>“The Real-Estate Cup — Egyptian edition”</b>, the company's long-form competition video.</li>
+        <li><b>Honoured at the company's annual ceremony</b> for the year's visual output.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">Real-estate Video <span class="job-type">— Contract</span></span><span class="job-when">2024 · 1 month</span></div>
+      <div class="job-org">Arqa Group — Egypt</div>
+      <ul>
+        <li>One-month contract producing video for the developer's marketing.</li>
+      </ul>
+    </div>
+
+    <h2>My Own Real-Estate Formats</h2>
+    <ul>
+      <li><b>“Hekaya Aqariya” (Real-Estate Story)</b> — a 7-episode series, each episode on a real-estate issue; shot and edited all seven. One episode went viral in the area we work in, watched by most of its residents.</li>
+      <li><b>“Real-estate Joker”</b> — a TikTok page I run with a friend, marketing property in the language people actually speak. Two months old; a campaign under <b>$15</b> brought <b>50 potential clients.</b></li>
+    </ul>
+
+    <h2>Selected Real-Estate Work</h2>
+    <div class="work">
+      <p><a class="work-title" href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">The Real-Estate Cup — Egyptian edition</a> — long-form competition video for Aqari Alyoum.</p>
+      <div class="work-link"><a href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">youtube.com/watch?v=T96yIs9eQMw</a></div>
+    </div>
+    <ul>
+      <li><b>Clinic units at Lake Yard (Zada)</b> — on-site presenter tour with pricing and a location map, shot in 4K.</li>
+      <li><b>Zada at Mega Property Expo</b> — event coverage: booth highlights, client meetings and the energy of the day.</li>
+      <li><b>190 m² apartment showcase</b> — three-bedroom unit with dynamic transitions and on-screen specs.</li>
+      <li><b>Construction updates (Aqari Alyoum)</b> — progress videos for buildings 120, 137 and 138 in Hadayek El Ahram.</li>
+      <li><b>“Offers are back” campaign</b> — sales-campaign reel featuring the sales team.</li>
+    </ul>
+    <p class="work-more">Watch all of them at <a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a>.</p>
+
+    <h2 class="pb">Skills</h2>
+    <p class="skill"><span>Shooting:</span> 4K property and interior video; presenter-led walkthroughs; photography and retouching; lighting and audio on location.</p>
+    <p class="skill"><span>Editing:</span> professional editing of vertical reels and ads; long-form tours; colour grading and sound design; motion graphics for maps, areas, prices and specs; subtitles.</p>
+    <p class="skill"><span>AI:</span> furnishing empty units and building scenes with AI; faster post-production.</p>
+    <p class="skill"><span>Marketing:</span> campaign and offer videos; sales-team content; expo and event coverage; fast turnarounds.</p>
+
+    <h2>Recognition</h2>
+    <ul>
+      <li><b>Honoured at the Aqari Alyoum annual company ceremony</b> as in-house videographer and editor.</li>
+      <li><b>Selected Instructor — Digital Content Creator initiative</b>, Egyptian Ministry of Youth &amp; Sports × Wisdom House.</li>
+    </ul>
+
+    <h2>Other Experience</h2>
+    <ul>
+      <li><b>Freelance Video Editor</b> (2021 — present) — long-form and campaign edits for top Middle East creators and brands such as Burger King; <b>300M+ cumulative views.</b></li>
+      <li><b>Videographer</b>, Rawwy LLC (contract, Aug 2025 — present) — video content for a MENA gaming company.</li>
+      <li><b>Content Creator</b>, my own channel Useed (2022 — present) — written, shot and edited end to end.</li>
+    </ul>
+
+    <h2>Education &amp; Languages</h2>
+    <div class="job">
+      <div class="job-top"><span class="job-title">BSc Computer Science &amp; Information Systems</span><span class="job-when">2022 — 2025</span></div>
+      <div class="job-org">City of Culture &amp; Science — Egypt · Excellent Honours</div>
+    </div>
+    <div class="two">
+      <div class="kv"><b>Arabic</b> — Native</div>
+      <div class="kv"><b>English</b> — Professional working proficiency</div>
+    </div>
+    <div class="kv"><b>Based in Egypt — available full-time, ready to relocate, passport ready.</b> Available for on-location shoots, with full kit.</div>
+
+    <p class="foot">Real-estate work behind this CV: <a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a> · Full portfolio: <a href="https://useedart.github.io/">useedart.github.io</a></p>
+
+  </main>
+
+  <!-- =========================== العربي =========================== -->
+  <main class="paper" data-lang="ar" lang="ar" dir="rtl" hidden>
+
+    <header>
+      <div class="name">يوسف السيد</div>
+      <div class="role">مصوّر ومونتير فيديو عقاري — <span class="ltr">One-Man Crew</span></div>
+      <div class="tagline">مقيم في مصر · متاح للعمل بدوام كامل ومستعد للانتقال، وجواز السفر جاهز.</div>
+      <div class="meta">
+        <span>الجيزة، مصر</span><i>|</i><span>العمر: 23 سنة</span><i>|</i><a href="tel:+201142256322" dir="ltr">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com" dir="ltr">youssefelsayedmp4@gmail.com</a>
+        <span class="meta-break"></span>
+        <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/iuseedx</a><i>|</i><a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a>
+      </div>
+      <div class="rule"></div>
+    </header>
+
+    <h2>نبذة مهنية</h2>
+    <p class="summary">مصوّر ومونتير فيديو عقاري. خلال آخر سنتين أنتجت فيديوهات تسويقية لشركات تطوير عقاري مصرية — من داخل <b>زادة للتطوير العقاري</b> و<b>عقاري اليوم</b>، وبعقد مؤقت مع <b>مجموعة أرقا</b>. أعمل كفريق كامل في شخص واحد: الفكرة، والتصوير، وتوجيه المقدّم، والمونتاج الاحترافي، والموشن جرافيك للخرائط والمواصفات، والصوت والتسليم. وورائي <b>أكثر من 5 سنوات</b> في المونتاج، و<b>أكثر من 300 مليون مشاهدة</b> في مجمل أعمالي، وبكالوريوس في علوم الحاسب.</p>
+
+    <h2>الخبرات في المجال العقاري</h2>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">مصوّر ومونتير <span class="job-type">— دوام كامل</span></span><span class="job-when">مارس 2025 — حتى الآن</span></div>
+      <div class="job-org">زادة للتطوير العقاري (<span class="ltr">Zada Developments</span>) — القاهرة، مصر</div>
+      <ul>
+        <li>قيادة أعمال التصوير الفوتوغرافي والفيديو لإدارة التسويق: جولات الوحدات، وحملات مشروع ليك يارد (العيادات وفيديوهات الموقع)، وريلز فريق المبيعات.</li>
+        <li>تغطية معرض <b class="ltr">Mega Property Expo</b> لصالح زادة — تغطية الجناح وريلز دعوة المعرض.</li>
+        <li>إدارة دورة الإنتاج بالكامل — الفيديو والفوتوغرافيا وما بعد الإنتاج — بما يتوافق مع أهداف الحملات والهوية البصرية.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">مصوّر فيديو ومونتير <span class="job-type">— دوام كامل</span></span><span class="job-when">مارس 2025 — حتى الآن</span></div>
+      <div class="job-org">عقاري اليوم للتطوير العقاري (<span class="ltr">Aqari Alyoum Development</span>) — القاهرة، مصر</div>
+      <ul>
+        <li>تصوير ومونتاج المحتوى التسويقي لواحدة من كبرى شركات التطوير العقاري في مصر، ومنها فيديوهات آخر التطورات الإنشائية لعماراتها في حدائق الأهرام.</li>
+        <li>إنتاج فيديو <b>«كأس العقار — النسخة المصرية»</b>، فيديو المسابقة الطويل الخاص بالشركة.</li>
+        <li><b>تم تكريمي في الحفل السنوي للشركة</b> تقديرًا للأعمال البصرية التي قدمتها خلال العام.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-top"><span class="job-title">فيديو عقاري <span class="job-type">— عقد مؤقت</span></span><span class="job-when">2024 · شهر</span></div>
+      <div class="job-org">مجموعة أرقا (<span class="ltr">Arqa Group</span>) — مصر</div>
+      <ul>
+        <li>عقد لمدة شهر لإنتاج فيديوهات لصالح التسويق الخاص بالشركة.</li>
+      </ul>
+    </div>
+
+    <h2>صيغ عقارية من إنتاجي</h2>
+    <ul>
+      <li><b>سلسلة «حكاية عقارية»</b> — 7 حلقات، كل حلقة تناقش قضية عقارية؛ صوّرت ومنتجت الحلقات السبعة. إحدى الحلقات حققت تريند في المنطقة التي نعمل بها وشاهدها أغلب سكانها.</li>
+      <li><b>صفحة «جوكر العقارات»</b> على تيك توك — أقدّمها مع صديق، بأسلوب جديد في التسويق العقاري يتكلم بلغة الناس. عمرها شهران، وحملة بأقل من <b class="ltr">$15</b> جلبت <b>50 عميلًا محتملًا.</b></li>
+    </ul>
+
+    <h2>أبرز الأعمال العقارية</h2>
+    <div class="work">
+      <p><a class="work-title" href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">كأس العقار — النسخة المصرية</a> — فيديو مسابقة طويل لشركة عقاري اليوم.</p>
+      <div class="work-link"><a href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener" dir="ltr">youtube.com/watch?v=T96yIs9eQMw</a></div>
+    </div>
+    <ul>
+      <li><b>عيادات ليك يارد (زادة)</b> — جولة في الموقع مع مقدّم، بالأسعار وخريطة الموقع، بتصوير <span class="ltr">4K</span>.</li>
+      <li><b>زادة في معرض <span class="ltr">Mega Property Expo</span></b> — تغطية المعرض: أبرز لحظات الجناح ومقابلات العملاء.</li>
+      <li><b>عرض شقة 190 م²</b> — وحدة من 3 غرف بانتقالات سريعة ومواصفات على الشاشة.</li>
+      <li><b>تحديثات الإنشاءات (عقاري اليوم)</b> — فيديوهات آخر التطورات للعمارات 120 و137 و138 في حدائق الأهرام.</li>
+      <li><b>حملة «عودة العروض»</b> — ريل حملة مبيعات بمشاركة فريق المبيعات.</li>
+    </ul>
+    <p class="work-more">شاهدها كلها على <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a>.</p>
+
+    <h2>المهارات</h2>
+    <p class="skill"><span>التصوير:</span> تصوير العقارات والتصميم الداخلي بدقة <bdi>4K</bdi>؛ الجولات مع مقدّم؛ التصوير الفوتوغرافي والريتاتش؛ الإضاءة وتسجيل الصوت في الموقع.</p>
+    <p class="skill"><span>المونتاج:</span> مونتاج احترافي للريلز والإعلانات الرأسية؛ جولات الوحدات الطويلة؛ تصحيح الألوان وهندسة الصوت؛ موشن جرافيك للخرائط والمساحات والأسعار والمواصفات؛ الترجمة.</p>
+    <p class="skill"><span>الذكاء الاصطناعي:</span> فرش الوحدات الفارغة وبناء المشاهد بالذكاء الاصطناعي؛ تسريع مرحلة ما بعد الإنتاج.</p>
+    <p class="skill"><span>التسويق:</span> فيديوهات الحملات والعروض؛ محتوى فرق المبيعات؛ تغطية المعارض والفعاليات؛ سرعة التسليم.</p>
+
+    <h2>التكريمات</h2>
+    <ul>
+      <li><b>تكريم في الحفل السنوي لشركة عقاري اليوم</b> بصفتي المصوّر والمونتير الخاص بالشركة.</li>
+      <li><b>مدرّب مختار — مبادرة صانع المحتوى الرقمي</b>، وزارة الشباب والرياضة × بيت الحكمة.</li>
+    </ul>
+
+    <h2>خبرات أخرى</h2>
+    <ul>
+      <li><b>مونتير فيديو — عمل حر</b> (2021 — حتى الآن) — مونتاج فيديوهات طويلة وحملات لكبار صنّاع المحتوى في المنطقة وعلامات مثل <span class="ltr">Burger King</span>؛ <b>أكثر من 300 مليون مشاهدة.</b></li>
+      <li><b>مصوّر فيديو</b>، <span class="ltr">Rawwy LLC</span> (بعقد، أغسطس 2025 — حتى الآن) — محتوى فيديو لشركة ألعاب إلكترونية في الشرق الأوسط.</li>
+      <li><b>صانع محتوى</b>، قناتي الخاصة <span class="ltr">Useed</span> (2022 — حتى الآن) — كتابة وتصوير ومونتاج بالكامل.</li>
+    </ul>
+
+    <h2>المؤهل الدراسي واللغات</h2>
+    <div class="job">
+      <div class="job-top"><span class="job-title">بكالوريوس علوم الحاسب ونظم المعلومات</span><span class="job-when">2022 — 2025</span></div>
+      <div class="job-org">مدينة الثقافة والعلوم — مصر · تقدير عام ممتاز</div>
+    </div>
+    <div class="two">
+      <div class="kv"><b>العربية</b> — اللغة الأم</div>
+      <div class="kv"><b>الإنجليزية</b> — مستوى مهني جيد في بيئة العمل</div>
+    </div>
+    <div class="kv"><b>مقيم في مصر — متاح للعمل بدوام كامل، ومستعد للانتقال، وجواز السفر جاهز.</b> متاح للتصوير في المواقع مع معداتي الكاملة.</div>
+
+    <p class="foot">الأعمال العقارية وراء هذه السيرة: <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a> · البورتفوليو الكامل: <a href="https://useedart.github.io/" dir="ltr">useedart.github.io</a></p>
+
+  </main>
+
+<script>
+  (function () {
+    var html = document.documentElement;
+    var dl = document.getElementById("cvDownload");
+    var FILES = {
+      en: { href: "assets/Youssef_Elsayed_RealEstate_CV.pdf",    name: "Youssef-Elsayed-RealEstate-CV-EN.pdf", label: "Download the CV as PDF" },
+      ar: { href: "assets/Youssef_Elsayed_RealEstate_CV_AR.pdf", name: "Youssef-Elsayed-RealEstate-CV-AR.pdf", label: "حمّل السيرة الذاتية PDF" }
+    };
+    var TITLES = {
+      en: "Youssef Elsayed (Useed) — Real-Estate CV | Videographer & Video Editor",
+      ar: "يوسف السيد (Useed) — السيرة الذاتية العقارية | مصوّر ومونتير عقاري"
+    };
+
+    function setLang(l, save) {
+      if (l !== "ar") l = "en";
+      html.lang = l;
+      html.dir = l === "ar" ? "rtl" : "ltr";
+      document.title = TITLES[l];
+      document.querySelectorAll("body [data-lang]").forEach(function (el) {
+        el.hidden = el.getAttribute("data-lang") !== l;
+      });
+      document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l ? "true" : "false");
+      });
+      dl.href = FILES[l].href;
+      dl.setAttribute("download", FILES[l].name);
+      dl.setAttribute("aria-label", FILES[l].label);
+      var sb = document.getElementById("cvShare");
+      if (sb) sb.setAttribute("aria-label", l === "ar" ? "انسخ رابط السيرة الذاتية" : "Copy CV link");
+      if (save) {
+        try { localStorage.setItem("useed-lang", l); } catch (e) {}
+        try { history.replaceState(null, "", l === "ar" ? "cv-realestate-ar.html" : "cv-realestate.html"); } catch (e) {}
+      }
+    }
+
+    /* share = copy the CV link (in the language currently open) */
+    var shareBtn = document.getElementById("cvShare");
+    var toast = document.getElementById("cvToast");
+    var toastTimer;
+    var MSG = {
+      en: { ok: "Link copied ✓", fail: "Couldn't copy — copy the link from the address bar", aria: "Copy CV link" },
+      ar: { ok: "تم نسخ الرابط ✓", fail: "تعذّر النسخ — انسخ الرابط من شريط العنوان", aria: "انسخ رابط السيرة الذاتية" }
+    };
+    function showToast(t) {
+      toast.textContent = t;
+      toast.classList.add("on");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("on"); }, 2200);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (res, rej) {
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        ok ? res() : rej();
+      });
+    }
+    shareBtn.addEventListener("click", function () {
+      var l = html.lang === "ar" ? "ar" : "en";
+      var url = "https://useedart.github.io/" + (l === "ar" ? "cv-realestate-ar.html" : "cv-realestate.html");
+      copyText(url).then(function () { showToast(MSG[l].ok); }, function () { showToast(MSG[l].fail); });
+    });
+
+    document.querySelectorAll("[data-set-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-set-lang"), true); });
+    });
+
+    setLang(html.lang, false);
+  })();
+</script>
+</body>
+</html>

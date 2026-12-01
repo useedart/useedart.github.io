@@ -412,7 +412,7 @@ window.I18N = {
   "process.q5": { en: "How do you price your work?", ar: "بتحاسب إزاي على الشغل؟" },
   "process.a5": { en: "It depends on shoot length, number and length of videos, edit complexity and deadline. Per project or monthly packages, with a clear quote after a short call.", ar: "بيعتمد على مدة التصوير وعدد الفيديوهات وطولها وتعقيد المونتاج والمعاد. بالمشروع أو بباقة شهرية، وبعد مكالمة قصيرة بتاخد سعر واضح." },
   /* Contact */
-  "contact.avail": { en: "Available for new projects", ar: "متاح لمشاريع جديدة" },
+  "contact.avail": { en: "Available full-time · ready to relocate", ar: "متاح للعمل بدوام كامل ومستعد للانتقال" },
   "contact.title": { en: "So, what are we creating?", ar: "طيب، هنعمل إيه؟" },
   "contact.desc":  { en: "Have a project or an idea? Tell me about it.", ar: "عندك مشروع أو فكرة؟ احكيلي." },
   "contact.meta":  { en: "Military service completed", ar: "خلصت الخدمة العسكرية" },

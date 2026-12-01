@@ -1,0 +1,111 @@
+/* ============================================================
+   USEED — Real-estate page strings (EN / AR)
+   Loaded only by realestate.html, after i18n-v2.js; it adds the
+   page's own keys and overrides the page title/description.
+   ============================================================ */
+(function () {
+  var I = window.I18N = window.I18N || {};
+  var add = {
+    "meta.title": { en: "Youssef Elsayed (Useed) — Real-Estate Videographer & Video Editor", ar: "يوسف السيد (Useed) — مصوّر ومونتير عقاري" },
+    "meta.desc": { en: "Real-estate video by Youssef Elsayed (Useed): unit tours, project updates, sales campaigns and expo coverage for Zada, Aqari Alyoum and Arqa. One-man crew, based in Egypt.", ar: "فيديو عقاري من يوسف السيد (Useed): جولات وحدات، تحديثات مشاريع، حملات مبيعات وتغطية معارض لزادا وعقاري اليوم وأرقا. فريق كامل في شخص واحد، مقيم في مصر." },
+
+    "re.nav.work":    { en: "Work", ar: "الشغل" },
+    "re.nav.ai":      { en: "AI", ar: "الذكاء الاصطناعي" },
+    "re.nav.clients": { en: "Developers", ar: "الشركات" },
+    "re.nav.about":   { en: "About", ar: "عني" },
+    "re.full":        { en: "Full portfolio", ar: "البورتفوليو الكامل" },
+
+    "re.badge": { en: "Real-estate video · part of the Useed portfolio", ar: "فيديو عقاري · جزء من بورتفوليو Useed" },
+    "re.h1":    { en: "Real-estate<br>videographer &amp; editor", ar: "مصوّر ومونتير<br>عقاري" },
+    "re.sub":   { en: "Two years of real-estate video for Egyptian developers: Zada, Aqari Alyoum and Arqa. I shoot, edit and deliver every video myself, as a one-man crew. Based in Egypt.", ar: "سنتين فيديو عقاري لشركات تطوير مصرية: زادا وعقاري اليوم وأرقا. بصوّر وبمنتج وبسلّم كل فيديو بنفسي، فريق كامل في شخص واحد. مقيم في مصر." },
+    "re.cta1":  { en: "Watch the work", ar: "شوف الشغل" },
+    "re.cta2":  { en: "Real-estate CV", ar: "السيرة الذاتية العقارية" },
+    "re.note":  { en: "This page shows my real-estate work only.", ar: "الصفحة دي فيها شغلي العقاري بس." },
+    "re.noteLink": { en: "See the full portfolio", ar: "شوف البورتفوليو الكامل" },
+    "re.trust": { en: "WORKED WITH", ar: "اشتغلت مع" },
+
+    "re.aboutKick": { en: "ABOUT · REAL ESTATE", ar: "عني · العقارات" },
+    "re.aboutH":  { en: "One person.<br><em>Shoot to delivery.</em>", ar: "شخص واحد.<br><em>من التصوير للتسليم.</em>" },
+    "re.aboutP1": { en: "I'm <strong>Youssef Elsayed (Useed)</strong>, based in Giza, Egypt. For the last two years I've been the camera and the edit behind real-estate marketing: unit tours, project updates, sales campaigns and expo coverage.", ar: "أنا <strong>يوسف السيد (Useed)</strong>، عايش في الجيزة، مصر. آخر سنتين كنت الكاميرا والمونتاج ورا التسويق العقاري: جولات وحدات، تحديثات مشاريع، حملات مبيعات، وتغطية معارض." },
+    "re.aboutP2": { en: "I work as a <strong>one-man crew</strong>: the idea, the shoot, directing the presenter, <strong>professional editing</strong>, motion graphics for maps and specs, sound and delivery. One person from brief to final cut, so nothing gets lost on the way.", ar: "بشتغل <strong>فريق كامل في شخص واحد</strong>: الفكرة، التصوير، توجيه المقدّم، <strong>مونتاج احترافي</strong>، موشن جرافيك للخرايط والمواصفات، صوت وتسليم. شخص واحد من البريف للنسخة النهائية، فمفيش حاجة بتضيع في النص." },
+    "re.st1": { en: "Years in real estate", ar: "سنين في العقارات" },
+    "re.st2": { en: "Developers", ar: "شركات تطوير" },
+    "re.st3": { en: "Honour at Aqari Alyoum's annual ceremony", ar: "تكريم في الحفل السنوي لعقاري اليوم" },
+    "re.cvTitle": { en: "Real-estate CV", ar: "السيرة الذاتية العقارية" },
+    "re.cvMeta":  { en: "Opens in your browser · English & Arabic", ar: "بتفتح في المتصفح · عربي وإنجليزي" },
+
+    "re.svKick": { en: "SERVICES", ar: "الخدمات" },
+    "re.svH":    { en: "Real-estate video, end to end", ar: "فيديو عقاري من الأول للآخر" },
+
+    "re.workKick": { en: "REAL-ESTATE WORK", ar: "الشغل العقاري" },
+    "re.workH":   { en: "Shot and edited by me", ar: "تصويري ومونتاجي" },
+    "re.workP":   { en: "Tap any video to watch.", ar: "دوس على أي فيديو عشان تتفرج." },
+    "re.featKick": { en: "FEATURED · COMPETITION", ar: "مميز · مسابقة" },
+    "re.featT": { en: "The Real-Estate Cup — Egyptian edition", ar: "كأس العقار — النسخة المصرية" },
+    "re.featD": { en: "A long-form competition video for Aqari Alyoum.", ar: "فيديو مسابقة طويل لعقاري اليوم." },
+    "re.featPlay": { en: "Play: The Real-Estate Cup", ar: "شغّل: كأس العقار" },
+    "re.f.all":   { en: "All", ar: "الكل" },
+    "re.f.tours": { en: "Unit tours", ar: "جولات وحدات" },
+    "re.f.camp":  { en: "Campaigns & reels", ar: "حملات ورييلز" },
+    "re.more":    { en: "Show all videos", ar: "اعرض كل الفيديوهات" },
+    "re.less":    { en: "Show fewer", ar: "اعرض أقل" },
+    "re.play":    { en: "Play video", ar: "شغّل الفيديو" },
+
+
+    "re.clKick": { en: "TRUST", ar: "الثقة" },
+    "re.clH": { en: "Accredited, and trusted by developers", ar: "معتمد، وشركات تطوير وثقت فيا" },
+    "re.clP": { en: "Endorsed by the Ministry of Youth & Sports as an instructor, honoured by Aqari Alyoum, and in-house with two developers at once — every video delivered on time.", ar: "معتمد من وزارة الشباب والرياضة كمدرّب، واتكرّمت من عقاري اليوم، واشتغلت جوه شركتين تطوير في نفس الوقت — وكل فيديو بيتسلّم في معاده." },
+    "re.fbT":    { en: "Aqari Alyoum — honoured at the annual ceremony", ar: "عقاري اليوم — تكريمي في الحفل السنوي" },
+    "re.fbS":    { en: "In-house videographer & editor", ar: "مصوّر ومونتير داخل الشركة" },
+    "re.fbK":    { en: "Company honour", ar: "تكريم من الشركة" },
+    "re.fbAria": { en: "Play the Aqari Alyoum honouring video", ar: "شغّل فيديو تكريم عقاري اليوم" },
+    "re.j1r": { en: "Photographer & Video Editor", ar: "مصوّر ومونتير" },
+    "re.j1o": { en: "Zada Developments", ar: "زادا للتطوير العقاري" },
+    "re.j1d": { en: "Photo and video for the marketing team: unit tours, Lake Yard campaigns, Mega Property Expo coverage and sales-team reels.", ar: "تصوير وفيديو لفريق التسويق: جولات الوحدات، حملات ليك يارد، تغطية معرض Mega Property Expo، ورييلز فريق المبيعات." },
+    "re.j2r": { en: "Videographer & Video Editor", ar: "مصوّر فيديو ومونتير" },
+    "re.j2o": { en: "Aqari Alyoum Development", ar: "عقاري اليوم للتطوير العقاري" },
+    "re.j2d": { en: "Shooting and editing for one of Egypt's leading developers: construction updates, sales offers and The Real-Estate Cup. Honoured at the annual ceremony.", ar: "تصوير ومونتاج لواحدة من أكبر شركات التطوير في مصر: تحديثات الإنشاءات، العروض، وكأس العقار. واتكرّمت في الحفل السنوي." },
+    "re.since": { en: "MAR 2025 — NOW", ar: "مارس 2025 — الآن" },
+    "re.full.t": { en: "Full-time", ar: "دوام كامل" },
+
+    "re.allKick": { en: "MORE THAN REAL ESTATE", ar: "أكتر من العقارات" },
+    "re.allH":    { en: "This is one part of my work", ar: "ده جزء من شغلي بس" },
+    "re.allP":    { en: "I also edit for the Middle East's top creators and for global brands, with 300M+ views in total.", ar: "بعمل مونتاج كمان لكبار صنّاع المحتوى في المنطقة ولبراندات عالمية، وإجمالي المشاهدات أكتر من 300 مليون." },
+    "re.allBtn":  { en: "View the full portfolio", ar: "شوف البورتفوليو كامل" },
+
+    "re.ctaH": { en: "Have a project that needs video?", ar: "عندك مشروع عقاري محتاج فيديو؟" },
+    "re.ctaP": { en: "Tell me about it: the units, the location, the launch date. I'll plan the shoot.", ar: "احكيلي عنه: الوحدات، الموقع، ميعاد الإطلاق. وأنا أخطط للتصوير." },
+    "re.footer": { en: "Real-estate videographer & editor in Giza, Egypt.", ar: "مصوّر ومونتير عقاري من الجيزة، مصر." },
+    "re.nav.series": { en: "Series", ar: "السلسلة" },
+    "re.f.proj": { en: "Projects & events", ar: "مشاريع ومعارض" },
+    "re.co.zada": { en: "Zada", ar: "زادا" },
+    "re.co.lake": { en: "Zada · Lake Yard", ar: "زادا · ليك يارد" },
+    "re.co.aqari": { en: "Aqari Alyoum", ar: "عقاري اليوم" },
+    "re.co.joker": { en: "Real-estate Joker", ar: "جوكر العقارات" },
+    "re.w01.t": { en: "Faiyum Road project: location video", ar: "مشروع طريق الفيوم: فيديو الموقع" },
+    "re.w19.t": { en: "Building 120: construction update", ar: "عمارة 120ط: آخر التطورات الإنشائية" },
+    "re.w20.t": { en: "Buildings 137 & 138: construction update", ar: "العمارتين 137ك و138ك: آخر المستجدات" },
+    "re.serKick": { en: "MY OWN FORMATS", ar: "من إنتاجي" },
+    "re.serH": { en: "A series and a page I built", ar: "سلسلة وصفحة من إنتاجي" },
+    "re.hkKick": { en: "SHOW · 7 EPISODES", ar: "برنامج · 7 حلقات" },
+    "re.hkT": { en: "Hekaya Aqariya <bdi>(حكاية عقارية)</bdi>", ar: "حكاية عقارية" },
+    "re.hkD": { en: "A seven-episode show where each episode explains one real-estate market issue in simple terms, so the buyer understands before making a decision. I shot and edited all seven.", ar: "برنامج من 7 حلقات، كل حلقة بتناقش قضية من قضايا السوق العقاري بشكل مبسّط، وهدفه إن المشتري يفهم قبل ما ياخد قرار. أنا اللي صوّرت ومنتجت الحلقات السبعة." },
+    "re.hkHot": { en: "One episode went viral in the area we work in — most of its residents watched it.", ar: "حلقة منهم عملت تريند في المنطقة اللي بنشتغل فيها، وأغلب سكان المنطقة شافوها." },
+    "re.hkBtn": { en: "Watch the series", ar: "اتفرج على السلسلة" },
+    "re.jkKick": { en: "TIKTOK PAGE", ar: "صفحة تيك توك" },
+    "re.jkT": { en: "Real-estate Joker <bdi>(جوكر العقارات)</bdi>", ar: "جوكر العقارات" },
+    "re.jkD": { en: "A TikTok page I run with a friend, trying a new way to market real estate: we talk the way people talk.", ar: "صفحة تيك توك بعملها أنا وصاحبي، بنقدّم فيها أسلوب جديد في التسويق العقاري: بنتكلم بلغة الناس." },
+    "re.jk1n": { en: "2 months", ar: "شهرين" },
+    "re.jk1": { en: "Since the page started", ar: "عمر الصفحة" },
+    "re.jk2": { en: "Ad campaign budget", ar: "تكلفة الكامبين" },
+    "re.jk3": { en: "Potential clients from it", ar: "عميل محتمل جابهم" },
+    "re.jkBtn": { en: "Watch on TikTok", ar: "اتفرج على تيك توك" },
+    "re.contract": { en: "Contract", ar: "عقد مؤقت" },
+    "re.j3w": { en: "2024 · 1 MONTH", ar: "2024 · شهر" },
+    "re.j3r": { en: "Real-estate video", ar: "فيديو عقاري" },
+    "re.j3o": { en: "Arqa Group", ar: "مجموعة أرقا" },
+    "re.j3d": { en: "A one-month contract producing video for the developer's marketing.", ar: "عقد لمدة شهر لإنتاج فيديوهات لتسويق الشركة." },
+    "re.footCv": { en: "Real-estate CV", ar: "السيرة الذاتية العقارية" }
+  };
+  for (var k in add) I[k] = add[k];
+})();
