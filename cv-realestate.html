@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Youssef Elsayed (Useed) — Real-Estate CV | Videographer &amp; Video Editor</title>
-<meta name="description" content="Real-estate CV of Youssef Elsayed (Useed) — videographer and video editor for Zada Developments, Aqari Alyoum and Arqa Group. One-man crew, Giza, Egypt. English and Arabic.">
+<title>Youssef Elsayed - Real-Estate Videographer and Video Editor CV</title>
+<meta name="description" content="Real-estate CV of Youssef Elsayed (Useed), videographer and video editor for Zada Developments, Aqari Alyoum and Arqa Group. Giza, Egypt. English and Arabic.">
 <link rel="canonical" href="https://useedart.github.io/cv-realestate.html">
 <link rel="alternate" hreflang="en" href="https://useedart.github.io/cv-realestate.html">
 <link rel="alternate" hreflang="ar" href="https://useedart.github.io/cv-realestate-ar.html">
@@ -363,6 +363,73 @@
     .skill { margin-top: 3px; }
   }
 @media print { .pb { break-before: page; page-break-before: always; } }
+
+  /* ===== ATS-safe overrides: single column, real text, plain headings, native bullets ===== */
+  body, html[lang="ar"] body { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
+  html[lang="ar"] body, html[lang="ar"] .paper { font-family: "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif; }
+  h1.name { margin: 0; }
+  h2 { letter-spacing: 0 !important; text-transform: none !important; font-size: 14px; margin: 22px 0 8px; }
+  html[lang="ar"] h2 { font-size: 15px; }
+  .role, .tagline { margin: 4px 0 0; }
+  .role { color: var(--ink-strong); }
+  .meta { display: block; margin-top: 4px; }
+  .meta a, .mid a, li a, main a { color: #0b5fd1; text-decoration: none !important; }
+  .meta a, .mid a, li a, main a { word-break: normal; overflow-wrap: anywhere; }
+  .job { margin-top: 14px; }
+  .job-h, .job-t, .job-d { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+  .job-h { color: var(--ink-strong); }
+  .job-t { color: var(--muted); }
+  .job-d { margin-top: 3px; }
+  ul { margin: 6px 0 0; padding: 0; padding-inline-start: 20px; list-style: disc; }
+  li { padding-inline-start: 0; margin-top: 3px; }
+  li::before { content: none !important; display: none; }
+  .mid { margin: 22px 0 0; padding: 11px 14px; border: 1px solid var(--ink-strong); border-radius: 6px; font-size: 15px; font-weight: 700; color: var(--ink-strong); text-align: center; }
+  @media print {
+    .paper { font-size: 10pt; }
+    .name { font-size: 22pt; }
+    .role { font-size: 11pt; font-weight: 700; margin-top: 2px; }
+    .tagline { font-size: 9.6pt; }
+    .meta { font-size: 9.4pt; margin-top: 2px; }
+    h2 { font-size: 11pt; margin: 13px 0 5px; padding-bottom: 3px; border-bottom: 1px solid #999; break-after: avoid; }
+    html[lang="ar"] h2 { font-size: 11.5pt; }
+    .summary, li, .job-h, .job-t, .job-d { font-size: 9.8pt; }
+    .job { margin-top: 8px; break-inside: avoid; }
+    ul { margin-top: 3px; padding-inline-start: 15px; }
+    li { margin-top: 1.5px; }
+    .mid { margin: 12px 0 0; padding: 7px 10px; font-size: 10pt; break-inside: avoid; }
+  }
+
+  /* ===== v2 look: bold headings, blue accent, still single column + plain text ===== */
+  :root { --blue: #0b5fd1; }
+  .name { text-transform: uppercase; font-weight: 800; letter-spacing: 0; }
+  .role { color: var(--blue) !important; font-weight: 700; }
+  h2 { text-transform: uppercase !important; font-weight: 800; border-bottom: 2px solid #000 !important; color: #000; }
+  .job-title { margin: 0; font-size: 15px; font-weight: 700; color: #000; }
+  .job-co { margin: 1px 0 0; font-size: 14.5px; font-weight: 700; color: var(--blue); }
+  .job-meta { margin: 1px 0 0; font-size: 13px; color: #555; }
+  .job-meta a { color: var(--blue); }
+  .job-d { margin-top: 4px; }
+  .meta a, .mid a, li a { color: var(--blue); }
+  b.k { color: var(--blue); font-weight: 700; }
+  li a { word-break: normal; overflow-wrap: anywhere; }
+  .mid { border: 1.5px solid var(--blue); color: #000; }
+  @media print {
+    .pb { break-before: auto !important; page-break-before: auto !important; }
+    html[lang="ar"] body { line-height: 1.42; }
+    html[lang="ar"] h2 { margin: 10px 0 4px; }
+    html[lang="ar"] .job { margin-top: 6px; }
+    html[lang="ar"] li { margin-top: 0; }
+    html[lang="ar"] .pb { break-before: page !important; page-break-before: always !important; }
+    .name { font-size: 25pt; }
+    .role { font-size: 12pt; }
+    .tagline { font-size: 9.4pt; color: #222; }
+    h2 { font-size: 11.5pt; margin: 14px 0 6px; padding-bottom: 2px; }
+    html[lang="ar"] h2 { font-size: 12pt; }
+    .job-title { font-size: 10.4pt; }
+    .job-co { font-size: 10pt; }
+    .job-meta { font-size: 8.8pt; }
+    .job { margin-top: 9px; }
+  }
 </style>
 </head>
 <body>
@@ -394,203 +461,180 @@
   <main class="paper" data-lang="en" lang="en" dir="ltr">
 
     <header>
-      <div class="name">Youssef Elsayed</div>
-      <div class="role">Real-Estate Videographer &amp; Video Editor — One-Man Crew</div>
-      <div class="tagline">Based in Egypt · available full-time and ready to relocate, passport ready.</div>
-      <div class="meta">
-        <span>Giza, Egypt</span><i>|</i><span>Age: 23</span><i>|</i><a href="tel:+201142256322">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com">youssefelsayedmp4@gmail.com</a>
-        <span class="meta-break"></span>
-        <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener">linkedin.com/in/iuseedx</a><i>|</i><a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a>
-      </div>
-      <div class="rule"></div>
+      <h1 class="name">Youssef Elsayed</h1>
+      <p class="role">Real-Estate Videographer &amp; Video Editor</p>
+      <p class="tagline">Based in Egypt. Available full-time and ready to relocate, passport ready.</p>
+      <p class="meta">Giza, Egypt | Age: 23 | Phone: <a href="tel:+201142256322">+20 114 225 6322</a> | Email: <a href="mailto:youssefelsayedmp4@gmail.com">youssefelsayedmp4@gmail.com</a></p>
+      <p class="meta">Portfolio: <a href="https://useedart.github.io/realestate.html">https://useedart.github.io/realestate.html</a> | LinkedIn: <a href="https://www.linkedin.com/in/iuseedx">https://www.linkedin.com/in/iuseedx</a></p>
     </header>
 
-    <h2>Profile</h2>
-    <p class="summary">Real-estate videographer and video editor. For the last two years I have made marketing video for Egyptian developers — in-house at <b>Zada Developments</b> and <b>Aqari Alyoum</b>, and on contract with <b>Arqa Group</b>. I work as a one-man crew: the idea, the shoot, directing presenters, professional editing, motion graphics for maps and specs, sound and delivery. Behind it are <b>5+ years</b> of editing, <b>300M+ views</b> across my wider work, and a BSc in Computer Science.</p>
+    <h2>Professional Summary</h2>
+    <p class="summary">Videographer and video editor with five years of experience in content production, two of them in the real-estate field. In-house at real-estate developers, I film and edit marketing content from brief to final cut: unit tours, sales campaigns, construction updates, marketing reels and exhibition coverage, shot in 4K.</p>
+
+    <h2>Education</h2>
+    <p class="job-title">BSc in Computer Science and Information Systems</p>
+    <p class="job-co">City of Culture and Science</p>
+    <p class="job-meta">2022 - 2025 | Egypt | <a href="https://useedart.github.io/assets/video/grad-day.mp4">Excellent with Honours</a></p>
+
+    <h2>Languages</h2>
+    <ul>
+      <li>Arabic - Native</li>
+      <li>English - Professional working proficiency</li>
+    </ul>
 
     <h2>Real-Estate Experience</h2>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">Photographer &amp; Video Editor <span class="job-type">— Full-time</span></span><span class="job-when">Mar 2025 — Present</span></div>
-      <div class="job-org">Zada Developments — Cairo, Egypt</div>
+      <p class="job-title">Videographer and Video Editor</p>
+      <p class="job-co">Zada Developments</p>
+      <p class="job-meta">Full-time | Mar 2025 - Present | Cairo, Egypt</p>
+      <p class="job-d">Filming and editing marketing content for one of Egypt's leading real-estate development companies.</p>
       <ul>
-        <li>Lead photography and video for the marketing department: unit tours, Lake Yard campaigns (clinic units, location videos) and sales-team reels.</li>
-        <li>Covered <b>Mega Property Expo</b> for Zada — booth coverage and expo invitation reels.</li>
-        <li>Own the full cycle — filming, stills and post-production — keeping every asset on campaign goals and brand identity.</li>
+        <li>Shot and edited unit tours and handled exhibition planning.</li>
+        <li>Produced sales campaign videos.</li>
+        <li>Produced project and website videos.</li>
+        <li>Tracked and filmed the latest construction progress.</li>
+        <li>Created marketing reels for social media and sales teams.</li>
       </ul>
     </div>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">Videographer &amp; Video Editor <span class="job-type">— Full-time</span></span><span class="job-when">Mar 2025 — Present</span></div>
-      <div class="job-org">Aqari Alyoum Development — Cairo, Egypt</div>
+      <p class="job-title">Videographer and Video Editor</p>
+      <p class="job-co">Aqari Alyoum Development</p>
+      <p class="job-meta">Full-time | Mar 2025 - Present | Cairo, Egypt</p>
+      <p class="job-d">Filming and editing marketing content for one of Egypt's leading real-estate development companies.</p>
       <ul>
-        <li>Shoot and edit marketing content for one of Egypt's leading real-estate developers, including construction-update videos for its buildings in Hadayek El Ahram.</li>
-        <li>Produced <b>“The Real-Estate Cup — Egyptian edition”</b>, the company's long-form competition video.</li>
-        <li><b>Honoured at the company's annual ceremony</b> for the year's visual output.</li>
+        <li>Shot and edited unit tours and handled exhibition planning.</li>
+        <li>Produced sales campaign videos.</li>
+        <li>Produced project and website videos.</li>
+        <li>Tracked and filmed the latest construction progress.</li>
+        <li>Created marketing reels for social media and sales teams.</li>
+        <li>Recognized for my efforts during the year.</li>
       </ul>
     </div>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">Real-estate Video <span class="job-type">— Contract</span></span><span class="job-when">2024 · 1 month</span></div>
-      <div class="job-org">Arqa Group — Egypt</div>
+      <p class="job-title">Videographer and Video Editor</p>
+      <p class="job-co">Arqa Group</p>
+      <p class="job-meta">Contract | 2024 (one month) | Egypt</p>
       <ul>
         <li>One-month contract producing video for the developer's marketing.</li>
       </ul>
     </div>
 
-    <h2>My Own Real-Estate Formats</h2>
-    <ul>
-      <li><b>“Hekaya Aqariya” (Real-Estate Story)</b> — a 7-episode series, each episode on a real-estate issue; shot and edited all seven. One episode went viral in the area we work in, watched by most of its residents.</li>
-      <li><b>“Real-estate Joker”</b> — a TikTok page I run with a friend, marketing property in the language people actually speak. Two months old; a campaign under <b>$15</b> brought <b>50 potential clients.</b></li>
-    </ul>
-
-    <h2>Selected Real-Estate Work</h2>
-    <div class="work">
-      <p><a class="work-title" href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">The Real-Estate Cup — Egyptian edition</a> — long-form competition video for Aqari Alyoum.</p>
-      <div class="work-link"><a href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">youtube.com/watch?v=T96yIs9eQMw</a></div>
-    </div>
-    <ul>
-      <li><b>Clinic units at Lake Yard (Zada)</b> — on-site presenter tour with pricing and a location map, shot in 4K.</li>
-      <li><b>Zada at Mega Property Expo</b> — event coverage: booth highlights, client meetings and the energy of the day.</li>
-      <li><b>190 m² apartment showcase</b> — three-bedroom unit with dynamic transitions and on-screen specs.</li>
-      <li><b>Construction updates (Aqari Alyoum)</b> — progress videos for buildings 120, 137 and 138 in Hadayek El Ahram.</li>
-      <li><b>“Offers are back” campaign</b> — sales-campaign reel featuring the sales team.</li>
-    </ul>
-    <p class="work-more">Watch all of them at <a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a>.</p>
 
     <h2 class="pb">Skills</h2>
-    <p class="skill"><span>Shooting:</span> 4K property and interior video; presenter-led walkthroughs; photography and retouching; lighting and audio on location.</p>
-    <p class="skill"><span>Editing:</span> professional editing of vertical reels and ads; long-form tours; colour grading and sound design; motion graphics for maps, areas, prices and specs; subtitles.</p>
-    <p class="skill"><span>AI:</span> furnishing empty units and building scenes with AI; faster post-production.</p>
-    <p class="skill"><span>Marketing:</span> campaign and offer videos; sales-team content; expo and event coverage; fast turnarounds.</p>
-
-    <h2>Recognition</h2>
     <ul>
-      <li><b>Honoured at the Aqari Alyoum annual company ceremony</b> as in-house videographer and editor.</li>
-      <li><b>Selected Instructor — Digital Content Creator initiative</b>, Egyptian Ministry of Youth &amp; Sports × Wisdom House.</li>
+      <li><b class="k">Videography:</b> real-estate and property videography, 4K interior video, presenter-led walkthroughs, photography, audio, lighting, retouching, filming.</li>
+      <li><b class="k">Video editing and post-production:</b> vertical reels and ads, long-form tours, colour grading, sound design, motion graphics for maps, areas, prices and specs, subtitles.</li>
+      <li><b class="k">AI:</b> building scenes with AI and speeding up post-production.</li>
+      <li><b class="k">Real-estate marketing content:</b> campaign and offer videos, sales-team content, social media video, expo and event coverage, fast turnarounds.</li>
     </ul>
 
-    <h2>Other Experience</h2>
+    <h2>Featured Real-Estate Work</h2>
     <ul>
-      <li><b>Freelance Video Editor</b> (2021 — present) — long-form and campaign edits for top Middle East creators and brands such as Burger King; <b>300M+ cumulative views.</b></li>
-      <li><b>Videographer</b>, Rawwy LLC (contract, Aug 2025 — present) — video content for a MENA gaming company.</li>
-      <li><b>Content Creator</b>, my own channel Useed (2022 — present) — written, shot and edited end to end.</li>
+      <li><a href="https://useedart.github.io/assets/video/work/w06.mp4">Zada at Mega Property Expo: expo coverage.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/w11.mp4">"Offers are back" campaign: sales campaign reel.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/w19.mp4">Building 120: construction update for Aqari Alyoum.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/hekaya-reel.mp4">Hekayet Aqarya: a series of seven episodes discussing real-estate market issues, which I filmed and edited in full. The series has earned over 400K views across social media platforms.</a> Watch the series: <a href="https://www.youtube.com/playlist?list=PLKUIK-M1QxYE">https://www.youtube.com/playlist?list=PLKUIK-M1QxYE</a></li>
     </ul>
 
-    <h2>Education &amp; Languages</h2>
-    <div class="job">
-      <div class="job-top"><span class="job-title">BSc Computer Science &amp; Information Systems</span><span class="job-when">2022 — 2025</span></div>
-      <div class="job-org">City of Culture &amp; Science — Egypt · Excellent Honours</div>
-    </div>
-    <div class="two">
-      <div class="kv"><b>Arabic</b> — Native</div>
-      <div class="kv"><b>English</b> — Professional working proficiency</div>
-    </div>
-    <div class="kv"><b>Based in Egypt — available full-time, ready to relocate, passport ready.</b> Available for on-location shoots, with full kit.</div>
-
-    <p class="foot">Real-estate work behind this CV: <a href="https://useedart.github.io/realestate.html">useedart.github.io/realestate</a> · Full portfolio: <a href="https://useedart.github.io/">useedart.github.io</a></p>
+    <h2>Awards</h2>
+    <ul>
+      <li><a href="https://www.youtube.com/watch?v=3TK1je_Dqlo">Honoured at the Aqari Alyoum annual company ceremony as in-house videographer and editor.</a></li>
+      <li><a href="https://www.youtube.com/watch?v=JpR0144wlgc">Selected Video Editing Instructor in the Digital Content Creator initiative, by the Egyptian Ministry of Youth and Sports and Wisdom House.</a></li>
+    </ul>
+    <p class="mid">Real-estate work behind this CV and my full portfolio: <a href="https://useedart.github.io/realestate.html">https://useedart.github.io/realestate.html</a></p>
 
   </main>
 
-  <!-- =========================== العربي =========================== -->
   <main class="paper" data-lang="ar" lang="ar" dir="rtl" hidden>
 
     <header>
-      <div class="name">يوسف السيد</div>
-      <div class="role">مصوّر ومونتير فيديو عقاري — <span class="ltr">One-Man Crew</span></div>
-      <div class="tagline">مقيم في مصر · متاح للعمل بدوام كامل ومستعد للانتقال، وجواز السفر جاهز.</div>
-      <div class="meta">
-        <span>الجيزة، مصر</span><i>|</i><span>العمر: 23 سنة</span><i>|</i><a href="tel:+201142256322" dir="ltr">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com" dir="ltr">youssefelsayedmp4@gmail.com</a>
-        <span class="meta-break"></span>
-        <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/iuseedx</a><i>|</i><a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a>
-      </div>
-      <div class="rule"></div>
+      <h1 class="name">يوسف السيد</h1>
+      <p class="role">مصوّر ومونتير عقاري</p>
+      <p class="tagline">مقيم في مصر. متاح للعمل بدوام كامل ومستعد للانتقال، وجواز السفر جاهز.</p>
+      <p class="meta">الجيزة، مصر | العمر: 23 سنة | <a href="tel:+201142256322" dir="ltr">+20 114 225 6322</a> | <a href="mailto:youssefelsayedmp4@gmail.com" dir="ltr">youssefelsayedmp4@gmail.com</a></p>
+      <p class="meta">البورتفوليو: <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">https://useedart.github.io/realestate-ar.html</a> | لينكدإن: <a href="https://www.linkedin.com/in/iuseedx" dir="ltr">https://www.linkedin.com/in/iuseedx</a></p>
     </header>
 
     <h2>نبذة مهنية</h2>
-    <p class="summary">مصوّر ومونتير فيديو عقاري. خلال آخر سنتين أنتجت فيديوهات تسويقية لشركات تطوير عقاري مصرية — من داخل <b>زادة للتطوير العقاري</b> و<b>عقاري اليوم</b>، وبعقد مؤقت مع <b>مجموعة أرقا</b>. أعمل كفريق كامل في شخص واحد: الفكرة، والتصوير، وتوجيه المقدّم، والمونتاج الاحترافي، والموشن جرافيك للخرائط والمواصفات، والصوت والتسليم. وورائي <b>أكثر من 5 سنوات</b> في المونتاج، و<b>أكثر من 300 مليون مشاهدة</b> في مجمل أعمالي، وبكالوريوس في علوم الحاسب.</p>
+    <p class="summary">مصوّر ومونتير فيديو بخبرة خمس سنوات في صناعة المحتوى، منها سنتان في المجال العقاري. أعمل داخل شركات التطوير العقاري على تصوير ومونتاج المحتوى التسويقي من البريف للنسخة النهائية: جولات الوحدات، حملات المبيعات، تحديثات الإنشاء، الريلز التسويقية وتغطية المعارض، بدقة 4K.</p>
+
+    <h2>التعليم</h2>
+    <p class="job-title">بكالوريوس علوم الحاسب ونظم المعلومات</p>
+    <p class="job-co">مدينة الثقافة والعلوم</p>
+    <p class="job-meta">2022 - 2025 | مصر | <a href="https://useedart.github.io/assets/video/grad-day.mp4">تقدير عام امتياز مع مرتبة الشرف</a></p>
+
+    <h2>اللغات</h2>
+    <ul>
+      <li>العربية - اللغة الأم</li>
+      <li>الإنجليزية - مستوى مهني جيد في بيئة العمل</li>
+    </ul>
 
     <h2>الخبرات في المجال العقاري</h2>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">مصوّر ومونتير <span class="job-type">— دوام كامل</span></span><span class="job-when">مارس 2025 — حتى الآن</span></div>
-      <div class="job-org">زادة للتطوير العقاري (<span class="ltr">Zada Developments</span>) — القاهرة، مصر</div>
+      <p class="job-title">مصوّر ومونتير</p>
+      <p class="job-co"><bdi>Zada Developments</bdi></p>
+      <p class="job-meta">دوام كامل | مارس 2025 - حتى الآن | القاهرة، مصر</p>
+      <p class="job-d">تصوير ومونتاج محتوى تسويقي لواحدة من كبرى شركات التطوير العقاري في مصر.</p>
       <ul>
-        <li>قيادة أعمال التصوير الفوتوغرافي والفيديو لإدارة التسويق: جولات الوحدات، وحملات مشروع ليك يارد (العيادات وفيديوهات الموقع)، وريلز فريق المبيعات.</li>
-        <li>تغطية معرض <b class="ltr">Mega Property Expo</b> لصالح زادة — تغطية الجناح وريلز دعوة المعرض.</li>
-        <li>إدارة دورة الإنتاج بالكامل — الفيديو والفوتوغرافيا وما بعد الإنتاج — بما يتوافق مع أهداف الحملات والهوية البصرية.</li>
+        <li>صوّرت ومنتجت جولات الوحدات وتولّيت تخطيط المعارض.</li>
+        <li>أنتجت فيديوهات حملات المبيعات.</li>
+        <li>أنتجت فيديوهات المشروعات والموقع الإلكتروني.</li>
+        <li>تابعت وصوّرت آخر تطورات الإنشاء.</li>
+        <li>صنعت ريلز تسويقية لمنصات التواصل وفرق المبيعات.</li>
       </ul>
     </div>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">مصوّر فيديو ومونتير <span class="job-type">— دوام كامل</span></span><span class="job-when">مارس 2025 — حتى الآن</span></div>
-      <div class="job-org">عقاري اليوم للتطوير العقاري (<span class="ltr">Aqari Alyoum Development</span>) — القاهرة، مصر</div>
+      <p class="job-title">مصوّر ومونتير</p>
+      <p class="job-co"><bdi>Aqari Alyoum Development</bdi></p>
+      <p class="job-meta">دوام كامل | مارس 2025 - حتى الآن | القاهرة، مصر</p>
+      <p class="job-d">تصوير ومونتاج محتوى تسويقي لواحدة من كبرى شركات التطوير العقاري في مصر.</p>
       <ul>
-        <li>تصوير ومونتاج المحتوى التسويقي لواحدة من كبرى شركات التطوير العقاري في مصر، ومنها فيديوهات آخر التطورات الإنشائية لعماراتها في حدائق الأهرام.</li>
-        <li>إنتاج فيديو <b>«كأس العقار — النسخة المصرية»</b>، فيديو المسابقة الطويل الخاص بالشركة.</li>
-        <li><b>تم تكريمي في الحفل السنوي للشركة</b> تقديرًا للأعمال البصرية التي قدمتها خلال العام.</li>
+        <li>صوّرت ومنتجت جولات الوحدات وتولّيت تخطيط المعارض.</li>
+        <li>أنتجت فيديوهات حملات المبيعات.</li>
+        <li>أنتجت فيديوهات المشروعات والموقع الإلكتروني.</li>
+        <li>تابعت وصوّرت آخر تطورات الإنشاء.</li>
+        <li>صنعت ريلز تسويقية لمنصات التواصل وفرق المبيعات.</li>
+        <li>تم تقدير مجهودي خلال العام.</li>
       </ul>
     </div>
 
     <div class="job">
-      <div class="job-top"><span class="job-title">فيديو عقاري <span class="job-type">— عقد مؤقت</span></span><span class="job-when">2024 · شهر</span></div>
-      <div class="job-org">مجموعة أرقا (<span class="ltr">Arqa Group</span>) — مصر</div>
+      <p class="job-title">مصوّر ومونتير</p>
+      <p class="job-co"><bdi>Arqa Group</bdi></p>
+      <p class="job-meta">عقد مؤقت | 2024 (شهر واحد) | مصر</p>
       <ul>
         <li>عقد لمدة شهر لإنتاج فيديوهات لصالح التسويق الخاص بالشركة.</li>
       </ul>
     </div>
 
-    <h2>صيغ عقارية من إنتاجي</h2>
+
+    <h2 class="pb">المهارات</h2>
     <ul>
-      <li><b>سلسلة «حكاية عقارية»</b> — 7 حلقات، كل حلقة تناقش قضية عقارية؛ صوّرت ومنتجت الحلقات السبعة. إحدى الحلقات حققت تريند في المنطقة التي نعمل بها وشاهدها أغلب سكانها.</li>
-      <li><b>صفحة «جوكر العقارات»</b> على تيك توك — أقدّمها مع صديق، بأسلوب جديد في التسويق العقاري يتكلم بلغة الناس. عمرها شهران، وحملة بأقل من <b class="ltr">$15</b> جلبت <b>50 عميلًا محتملًا.</b></li>
+      <li><b class="k">تصوير الفيديو:</b> فيديو العقارات والتصميم الداخلي بدقة 4K، جولات مع مقدّم، تصوير فوتوغرافي، صوت، إضاءة، ريتاتش، تصوير.</li>
+      <li><b class="k">المونتاج:</b> ريلز وإعلانات رأسية، جولات طويلة، تصحيح الألوان، هندسة الصوت، موشن جرافيك للخرائط والمساحات والأسعار والمواصفات، ترجمة.</li>
+      <li><b class="k">الذكاء الاصطناعي:</b> بناء المشاهد بالذكاء الاصطناعي وتسريع مرحلة ما بعد الإنتاج.</li>
+      <li><b class="k">التسويق:</b> فيديوهات الحملات والعروض، محتوى فرق المبيعات، تغطية المعارض والفعاليات، سرعة التسليم.</li>
     </ul>
 
     <h2>أبرز الأعمال العقارية</h2>
-    <div class="work">
-      <p><a class="work-title" href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener">كأس العقار — النسخة المصرية</a> — فيديو مسابقة طويل لشركة عقاري اليوم.</p>
-      <div class="work-link"><a href="https://www.youtube.com/watch?v=T96yIs9eQMw" target="_blank" rel="noopener" dir="ltr">youtube.com/watch?v=T96yIs9eQMw</a></div>
-    </div>
     <ul>
-      <li><b>عيادات ليك يارد (زادة)</b> — جولة في الموقع مع مقدّم، بالأسعار وخريطة الموقع، بتصوير <span class="ltr">4K</span>.</li>
-      <li><b>زادة في معرض <span class="ltr">Mega Property Expo</span></b> — تغطية المعرض: أبرز لحظات الجناح ومقابلات العملاء.</li>
-      <li><b>عرض شقة 190 م²</b> — وحدة من 3 غرف بانتقالات سريعة ومواصفات على الشاشة.</li>
-      <li><b>تحديثات الإنشاءات (عقاري اليوم)</b> — فيديوهات آخر التطورات للعمارات 120 و137 و138 في حدائق الأهرام.</li>
-      <li><b>حملة «عودة العروض»</b> — ريل حملة مبيعات بمشاركة فريق المبيعات.</li>
-    </ul>
-    <p class="work-more">شاهدها كلها على <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a>.</p>
-
-    <h2>المهارات</h2>
-    <p class="skill"><span>التصوير:</span> تصوير العقارات والتصميم الداخلي بدقة <bdi>4K</bdi>؛ الجولات مع مقدّم؛ التصوير الفوتوغرافي والريتاتش؛ الإضاءة وتسجيل الصوت في الموقع.</p>
-    <p class="skill"><span>المونتاج:</span> مونتاج احترافي للريلز والإعلانات الرأسية؛ جولات الوحدات الطويلة؛ تصحيح الألوان وهندسة الصوت؛ موشن جرافيك للخرائط والمساحات والأسعار والمواصفات؛ الترجمة.</p>
-    <p class="skill"><span>الذكاء الاصطناعي:</span> فرش الوحدات الفارغة وبناء المشاهد بالذكاء الاصطناعي؛ تسريع مرحلة ما بعد الإنتاج.</p>
-    <p class="skill"><span>التسويق:</span> فيديوهات الحملات والعروض؛ محتوى فرق المبيعات؛ تغطية المعارض والفعاليات؛ سرعة التسليم.</p>
-
-    <h2>التكريمات</h2>
-    <ul>
-      <li><b>تكريم في الحفل السنوي لشركة عقاري اليوم</b> بصفتي المصوّر والمونتير الخاص بالشركة.</li>
-      <li><b>مدرّب مختار — مبادرة صانع المحتوى الرقمي</b>، وزارة الشباب والرياضة × بيت الحكمة.</li>
+      <li><a href="https://useedart.github.io/assets/video/work/w06.mp4"><bdi>Zada</bdi> في معرض <bdi>Mega Property Expo</bdi>: تغطية المعرض.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/w11.mp4">حملة «عودة العروض»: ريل حملة مبيعات.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/w19.mp4">عمارة 120: تحديث إنشائي لصالح <bdi>Aqari Alyoum</bdi>.</a></li>
+      <li><a href="https://useedart.github.io/assets/video/work/hekaya-reel.mp4">حكاية عقارية: سلسلة من سبع حلقات تناقش قضايا السوق العقاري، صوّرتها وقمت بمونتاجها بالكامل، وحصدت أكثر من 400 ألف مشاهدة على منصات التواصل الاجتماعي.</a> شاهد السلسلة: <a href="https://www.youtube.com/playlist?list=PLKUIK-M1QxYE" dir="ltr">https://www.youtube.com/playlist?list=PLKUIK-M1QxYE</a></li>
     </ul>
 
-    <h2>خبرات أخرى</h2>
+    <h2>الجوائز والتكريمات</h2>
     <ul>
-      <li><b>مونتير فيديو — عمل حر</b> (2021 — حتى الآن) — مونتاج فيديوهات طويلة وحملات لكبار صنّاع المحتوى في المنطقة وعلامات مثل <span class="ltr">Burger King</span>؛ <b>أكثر من 300 مليون مشاهدة.</b></li>
-      <li><b>مصوّر فيديو</b>، <span class="ltr">Rawwy LLC</span> (بعقد، أغسطس 2025 — حتى الآن) — محتوى فيديو لشركة ألعاب إلكترونية في الشرق الأوسط.</li>
-      <li><b>صانع محتوى</b>، قناتي الخاصة <span class="ltr">Useed</span> (2022 — حتى الآن) — كتابة وتصوير ومونتاج بالكامل.</li>
+      <li><a href="https://www.youtube.com/watch?v=3TK1je_Dqlo">تكريم في الحفل السنوي لشركة <bdi>Aqari Alyoum</bdi> بصفتي المصوّر والمونتير الخاص بالشركة.</a></li>
+      <li><a href="https://www.youtube.com/watch?v=JpR0144wlgc">مدرّب مونتاج مختار في مبادرة صانع المحتوى الرقمي، من قبل وزارة الشباب والرياضة وبيت الحكمة.</a></li>
     </ul>
-
-    <h2>المؤهل الدراسي واللغات</h2>
-    <div class="job">
-      <div class="job-top"><span class="job-title">بكالوريوس علوم الحاسب ونظم المعلومات</span><span class="job-when">2022 — 2025</span></div>
-      <div class="job-org">مدينة الثقافة والعلوم — مصر · تقدير عام ممتاز</div>
-    </div>
-    <div class="two">
-      <div class="kv"><b>العربية</b> — اللغة الأم</div>
-      <div class="kv"><b>الإنجليزية</b> — مستوى مهني جيد في بيئة العمل</div>
-    </div>
-    <div class="kv"><b>مقيم في مصر — متاح للعمل بدوام كامل، ومستعد للانتقال، وجواز السفر جاهز.</b> متاح للتصوير في المواقع مع معداتي الكاملة.</div>
-
-    <p class="foot">الأعمال العقارية وراء هذه السيرة: <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">useedart.github.io/realestate</a> · البورتفوليو الكامل: <a href="https://useedart.github.io/" dir="ltr">useedart.github.io</a></p>
+    <p class="mid">الأعمال العقارية وراء هذه السيرة والبورتفوليو الكامل: <a href="https://useedart.github.io/realestate-ar.html" dir="ltr">https://useedart.github.io/realestate-ar.html</a></p>
 
   </main>
 
@@ -603,7 +647,7 @@
       ar: { href: "assets/Youssef_Elsayed_RealEstate_CV_AR.pdf", name: "Youssef-Elsayed-RealEstate-CV-AR.pdf", label: "حمّل السيرة الذاتية PDF" }
     };
     var TITLES = {
-      en: "Youssef Elsayed (Useed) — Real-Estate CV | Videographer & Video Editor",
+      en: "Youssef Elsayed - Real-Estate Videographer and Video Editor CV",
       ar: "يوسف السيد (Useed) — السيرة الذاتية العقارية | مصوّر ومونتير عقاري"
     };
 
