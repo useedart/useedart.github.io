@@ -204,6 +204,8 @@
   .meta a:hover { color: var(--red); }
   .meta i { font-style: normal; color: #c3c8ca; padding: 0 9px; }
   .meta-break { flex-basis: 100%; height: 0; }
+  .hd-wrap { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+  .hd-text { flex: 1; min-width: 0; }
   .rule { height: 2px; background: var(--ink-strong); margin: 16px 0 0; }
 
   h2 {
@@ -326,6 +328,17 @@
     .bar-back .lbl-short { display: none; }
   }
 
+  /* Arabic: slightly larger type */
+  html[lang="ar"] .job-org { font-weight: 700; }
+  html[lang="ar"] .role { font-size: 17px; }
+  html[lang="ar"] .tagline { font-size: 15px; }
+  html[lang="ar"] .meta { font-size: 14px; }
+  html[lang="ar"] .summary, html[lang="ar"] li, html[lang="ar"] .work, html[lang="ar"] .work-more, html[lang="ar"] .skill, html[lang="ar"] .kv { font-size: 16px; }
+  html[lang="ar"] .job-title { font-size: 17.5px; }
+  html[lang="ar"] .job-type { font-size: 15px; }
+  html[lang="ar"] .job-when, html[lang="ar"] .job-org { font-size: 14.5px; }
+  html[lang="ar"] .work-link { font-size: 13.5px; }
+
   /* ---------- printing / save as PDF ---------- */
   @page { size: A4; margin: 13mm 14mm 12mm; }
   @media print {
@@ -346,6 +359,7 @@
     .meta { font-size: 8.6pt; margin-top: 6px; }
     .meta i { padding: 0 6px; }
     .rule { margin-top: 10px; }
+    .hd-wrap { flex-direction: row; align-items: center; }
     h2 { margin: 14px 0 6px; font-size: 8.4pt; padding-bottom: 4px; }
     html[lang="ar"] h2 { font-size: 10pt; }
     .summary, li, .kv, .work, .work-more, .skill { font-size: 9.4pt; }
@@ -360,6 +374,16 @@
     ul { margin-top: 3px; }
     li { margin-top: 2px; padding-inline-start: 11px; }
     li::before { inset-inline-start: 1px; width: 3px; height: 3px; }
+    html[lang="ar"] .role { font-size: 11.6pt; }
+    html[lang="ar"] .tagline { font-size: 10.6pt; }
+    html[lang="ar"] .meta { font-size: 9.6pt; }
+    html[lang="ar"] h2 { font-size: 11pt; }
+    html[lang="ar"] .summary, html[lang="ar"] li, html[lang="ar"] .work, html[lang="ar"] .work-more, html[lang="ar"] .skill, html[lang="ar"] .kv { font-size: 10.1pt; }
+    html[lang="ar"] .work-link { font-size: 8.8pt; }
+    html[lang="ar"] .job-title { font-size: 10.8pt; }
+    html[lang="ar"] .job-type { font-size: 9.8pt; }
+    html[lang="ar"] .job-when, html[lang="ar"] .job-org { font-size: 9.6pt; }
+    html[lang="ar"] .case .job-when { font-size: 9.6pt; }
     .skill { margin-top: 3px; }
   }
 </style>
@@ -393,6 +417,8 @@
   <main class="paper" data-lang="en" lang="en" dir="ltr">
 
     <header>
+      <div class="hd-wrap">
+      <div class="hd-text">
       <div class="name">Youssef Elsayed</div>
       <div class="role">Video Editor &amp; Videographer — One-Man Crew (300M+ views)</div>
       <div class="tagline">Looking for a full-time role — open to relocation, passport ready.</div>
@@ -400,6 +426,8 @@
         <span>Giza, Egypt</span><i>|</i><span>Age: 23</span><i>|</i><a href="tel:+201142256322">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com">youssefelsayedmp4@gmail.com</a>
         <span class="meta-break"></span>
         <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener">linkedin.com/in/iuseedx</a><i>|</i><a href="https://youtube.com/@Useedx" target="_blank" rel="noopener">youtube.com/@Useedx</a><i>|</i><a href="https://useedart.github.io">useedart.github.io</a>
+      </div>
+      </div>
       </div>
       <div class="rule"></div>
     </header>
@@ -446,6 +474,15 @@
     </div>
 
     <div class="job">
+      <div class="job-top"><span class="job-title">Videographer &amp; Workshop Instructor <span class="job-type">— Freelance</span></span><span class="job-when">Mar 2025</span></div>
+      <div class="job-org">Ministry of Youth and Sports &amp; Digital Creator Initiative — Egypt</div>
+      <ul>
+        <li>Covered and filmed a number of Ministry of Youth and Sports projects.</li>
+        <li>Delivered a video-editing workshop at the <b>Digital Creator</b> initiative for content creators, attended by <b>50+ participants</b>.</li>
+      </ul>
+    </div>
+
+    <div class="job">
       <div class="job-top"><span class="job-title">Content Creator &amp; Channel Owner <span class="job-type">— Own channel</span></span><span class="job-when">Feb 2022 — Present</span></div>
       <div class="job-org">Useed — Giza, Egypt</div>
       <ul>
@@ -473,7 +510,7 @@
 
     <h2>Selected Work</h2>
     <div class="case">
-      <div class="job-top"><span class="job-title">“Ronaldo’s banned celebration” — my own video, on my own channel</span><span class="job-when">11.4M views</span></div>
+      <div class="job-top"><span class="job-title">Case Study: “Ronaldo’s banned celebration” — my own video, on my own channel</span><span class="job-when">11.4M views</span></div>
       <ul>
         <li>I came up with the idea, wrote it, shot it, edited it and published it myself — start to finish, no client and no team.</li>
         <li><b>11.4M views</b> across TikTok (4.4M), YouTube (4.3M) and Instagram (2.7M), with <b>77% of viewers watching to the end.</b></li>
@@ -523,6 +560,8 @@
   <main class="paper" data-lang="ar" lang="ar" dir="rtl" hidden>
 
     <header>
+      <div class="hd-wrap">
+      <div class="hd-text">
       <div class="name">يوسف السيد</div>
       <div class="role">مونتير ومصوّر فيديو — <span class="ltr">One-Man Crew</span> (أكثر من 300 مليون مشاهدة)</div>
       <div class="tagline">أبحث عن وظيفة بدوام كامل — جاهز للانتقال والسفر، وجواز السفر جاهز.</div>
@@ -530,6 +569,8 @@
         <span>الجيزة، مصر</span><i>|</i><span>العمر: 23 سنة</span><i>|</i><a href="tel:+201142256322" dir="ltr">+20 114 225 6322</a><i>|</i><a href="mailto:youssefelsayedmp4@gmail.com" dir="ltr">youssefelsayedmp4@gmail.com</a>
         <span class="meta-break"></span>
         <a href="https://www.linkedin.com/in/iuseedx" target="_blank" rel="noopener" dir="ltr">linkedin.com/in/iuseedx</a><i>|</i><a href="https://youtube.com/@Useedx" target="_blank" rel="noopener" dir="ltr">youtube.com/@Useedx</a><i>|</i><a href="https://useedart.github.io" dir="ltr">useedart.github.io</a>
+      </div>
+      </div>
       </div>
       <div class="rule"></div>
     </header>
@@ -576,6 +617,15 @@
     </div>
 
     <div class="job">
+      <div class="job-top"><span class="job-title">مصوّر ومحاضر ورش <span class="job-type">— عمل حر</span></span><span class="job-when">مارس 2025</span></div>
+      <div class="job-org">وزارة الشباب والرياضة ومبادرة المبدع الرقمي — مصر</div>
+      <ul>
+        <li>تغطية وتصوير عدد من مشروعات وزارة الشباب والرياضة.</li>
+        <li>تقديم ورشة مونتاج ضمن مبادرة <b>المبدع الرقمي</b> لصنّاع المحتوى، حضرها أكثر من <b>50 شخصًا</b>.</li>
+      </ul>
+    </div>
+
+    <div class="job">
       <div class="job-top"><span class="job-title">صانع محتوى ومالك قناة <span class="job-type">— قناتي الخاصة</span></span><span class="job-when">فبراير 2022 — حتى الآن</span></div>
       <div class="job-org"><span class="ltr">Useed</span> — الجيزة، مصر</div>
       <ul>
@@ -603,7 +653,7 @@
 
     <h2>أبرز الأعمال</h2>
     <div class="case">
-      <div class="job-top"><span class="job-title">"احتفال رونالدو الممنوع" — فيديو من إنتاجي على قناتي الخاصة</span><span class="job-when">11.4 مليون مشاهدة</span></div>
+      <div class="job-top"><span class="job-title">دراسة حالة: "احتفال رونالدو الممنوع" — فيديو من إنتاجي على قناتي الخاصة</span><span class="job-when">11.4 مليون مشاهدة</span></div>
       <ul>
         <li>الفكرة والكتابة والتصوير والمونتاج والنشر، كلها بنفسي من البداية للنهاية — بدون عميل وبدون فريق.</li>
         <li><b>11.4 مليون مشاهدة</b> عبر تيك توك (<span class="ltr">4.4M</span>) ويوتيوب (<span class="ltr">4.3M</span>) وإنستجرام (<span class="ltr">2.7M</span>)، و<b>77% من المشاهدين أكملوا الفيديو حتى النهاية.</b></li>

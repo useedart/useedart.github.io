@@ -1,6 +1,6 @@
 /* ============================================================
    USEED — Real-estate page strings (EN / AR)
-   Loaded only by realestate.html, after i18n-v2.js.
+   Loaded only by realestate, after i18n-v2.js.
    ============================================================ */
 (function () {
   var I = window.I18N = window.I18N || {};
@@ -38,7 +38,7 @@
     "re.f.all":    { en: "All", ar: "الكل" },
     "re.f.tours":  { en: "Unit tours", ar: "جولات وحدات" },
     "re.f.camp":   { en: "Campaigns & reels", ar: "حملات ورييلز" },
-    "re.f.upd":    { en: "Construction updates", ar: "تحديثات الإنشاء" },
+    "re.f.upd":    { en: "Unit tours", ar: "جولات الوحدات" },
     "re.f.events": { en: "Competitions & events", ar: "مسابقات وفعاليات" },
     "re.play":     { en: "Play video", ar: "شغّل الفيديو" },
     "re.co.zada":  { en: "Zada", ar: "Zada" },
@@ -46,7 +46,7 @@
     "re.co.aqari": { en: "Aqari Alyoum", ar: "Aqari Alyoum" },
     "re.co.joker": { en: "Real-estate Joker", ar: "جوكر العقارات" },
     "re.w01.t": { en: "Faiyum Road project: location video", ar: "مشروع طريق الفيوم: فيديو الموقع" },
-    "re.w19.t": { en: "Building 120: construction update", ar: "عمارة 120ط: آخر التطورات الإنشائية" },
+    "re.w21.t": { en: "Unit tour with prices, on camera", ar: "جولة في الوحدات بالأسعار مع المقدّم" },
     "re.w20.t": { en: "Buildings 137 & 138: construction update", ar: "العمارتين 137ك و138ك: آخر المستجدات" },
     "re.cup.t": { en: "The Real-Estate Cup", ar: "كأس العقار" },
     "re.cup.d": { en: "A quiz competition held by Aqari Alyoum between two teams of its staff, in its first season. Three rounds of quick questions, a buzzer and an auction on the company's projects and the property market, ending with the winning team crowned.", ar: "مسابقة معلومات أقامتها Aqari Alyoum بين فريقين من موظفيها، في موسمها الأول. ثلاث جولات من الأسئلة السريعة والجرس والمزاد عن المشاريع والسوق العقاري، وتتويج الفريق الفائز في أجواء حماسية." },
