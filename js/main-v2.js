@@ -838,8 +838,10 @@
   $$("[data-story]").forEach(el => {
     el.addEventListener("click", e => {
       e.preventDefault();
-      const i = storyList.findIndex(item => item.el === el);
-      if (i > -1) openStories(storyList, i);
+      const group = el.closest("[data-story-group]");
+      const list = group ? $$("[data-story]", group).map(storyItem) : storyList;
+      const i = list.findIndex(item => item.el === el);
+      if (i > -1) openStories(list, i);
       else openStories([storyItem(el)], 0);
     });
   });

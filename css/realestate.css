@@ -643,3 +643,8 @@ html[data-theme="light"] .re-xp-c strong { text-shadow: none; }
 /* ===== v26: Arabic hero title on one line ===== */
 html[lang="ar"] .re-hero h1 { max-width: none; text-wrap: nowrap; white-space: nowrap; }
 @media (max-width: 420px) { html[lang="ar"] .re-hero h1 { font-size: 27px; } }
+
+/* Lake Yard card: same height as the Hekaya card below it */
+@media (min-width: 721px) { .re-feat.re-lake { min-height: 321px; } html[lang="en"] .re-feat.re-lake { min-height: 341px; } }
+@media (min-width: 721px) and (max-width: 900px) { .re-feat.re-lake { min-height: 346px; } html[lang="en"] .re-feat.re-lake { min-height: 366px; } }
+.re-feat.re-lake .re-feat-media img { object-position: 78% center; }

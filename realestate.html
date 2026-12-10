@@ -38,7 +38,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/style-v2.css?v=20261206a">
-  <link rel="stylesheet" href="css/realestate.css?v=26">
+  <link rel="stylesheet" href="css/realestate.css?v=27">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all';this.onload=null">
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 </head>
@@ -179,7 +179,7 @@
             <h3 data-i18n="re.cup.t">The Real-Estate Cup</h3>
             <p data-i18n="re.cup.d"></p>
             <p class="re-hi"><i class="fa-solid fa-award" aria-hidden="true"></i><span data-i18n="re.cup.hi"></span></p>
-            <div class="re-bts-strip" id="stories">
+            <div class="re-bts-strip" data-story-group>
               <span class="re-bts-lead"><span class="re-bts-ic" aria-hidden="true"><i class="fa-solid fa-film"></i></span><span class="re-bts-tx"><strong data-i18n="re.cup.bts">Behind the Scenes</strong><span data-i18n="re.bts.sub">2 videos · tap to watch</span></span></span>
               <div class="bts-row">
                 <button class="bts-item" type="button" data-story data-src="assets/video/story-preel.mp4" data-poster="assets/img/stories/story-preel.jpg" aria-label="The reel">
@@ -192,6 +192,18 @@
                 </button>
               </div>
             </div>
+          </div>
+        </article>
+        <article class="re-feat re-cup re-lake">
+          <button class="re-feat-media re-feat-btn" type="button" data-video-local="assets/video/work/lake-yard.mp4" data-poster="assets/img/work/lake-yard.webp" aria-label="Play the Lake Yard Mall video" data-i18n-aria="re.lake.play">
+            <img decoding="async" src="assets/img/work/lake-yard.webp" alt="Lake Yard Mall on site, Zada Developments" loading="lazy" width="1280" height="720"><span class="re-feat-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+          </button>
+          <div class="re-feat-copy">
+            <span class="re-feat-kick" data-i18n="re.lake.kick">PROJECT VIDEO · ZADA</span>
+            <h3 data-i18n="re.lake.t">Lake Yard Mall</h3>
+            <p data-i18n="re.lake.d"></p>
+            <p class="re-hi"><i class="fa-solid fa-video" aria-hidden="true"></i><span data-i18n="re.lake.hi"></span></p>
+            <p class="re-hi"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span data-i18n="re.lake.note"></span></p>
           </div>
         </article>
       </div>
@@ -436,6 +448,35 @@
   </div>
 
 
+  <button class="story-dock" id="storyDock" type="button" aria-label="Watch my stories">
+    <span class="story-dock-ring">
+      <img decoding="async" loading="lazy" src="assets/img/stories/bts-avatar.jpg" alt="Youssef Elsayed — Useed" width="200" height="200">
+    </span>
+    <span class="story-dock-label" data-i18n="stories.dock">Behind the scenes</span>
+  </button>
+
+  <!-- playlist for the corner story button -->
+  <div id="stories" hidden>
+    <button class="bts-item" type="button" data-story data-src="assets/video/story-digital-creator.mp4" data-poster="assets/img/stories/story-digital-creator.jpg" aria-label="Digital Creator behind the scenes">
+              <span class="story-body"><span class="story-kicker">Useed</span><strong data-i18n="stories.dcTitle">Digital Creator BTS</strong></span>
+            </button>
+    <button class="bts-item" type="button" data-story data-src="assets/video/story-comfortzone.mp4" data-poster="assets/img/stories/story-comfortzone.jpg" aria-label="My comfort zone">
+              <span class="story-body"><span class="story-kicker">Useed</span><strong data-i18n="stories.czTitle">My comfort zone</strong></span>
+            </button>
+    <button class="bts-item" type="button" data-story data-src="assets/video/story-ec4sdf.mp4" data-poster="assets/img/stories/story-ec4sdf.jpg" aria-label="Green Reels awards">
+              <span class="story-body"><span class="story-kicker">Youth Green Reels</span><strong data-i18n="stories.gr2Title">Green Reels awards</strong></span>
+            </button>
+    <button class="bts-item" type="button" data-story data-src="assets/video/story-video.mp4" data-poster="assets/img/stories/story-video.jpg" aria-label="On set">
+              <span class="story-body"><span class="story-kicker">Useed</span><strong data-i18n="stories.videoTitle">On set</strong></span>
+            </button>
+    <button class="bts-item" type="button" data-story data-src="assets/video/story-preel.mp4" data-poster="assets/img/stories/story-preel.jpg" aria-label="The reel">
+              <span class="story-body"><span class="story-kicker">Useed</span><strong data-i18n="stories.preelTitle">The reel</strong></span>
+            </button>
+    <button class="bts-item" type="button" data-story data-yt="2Q46LaMFujs" aria-label="Green Reels">
+              <span class="story-body"><span class="story-kicker">Youth Green Reels</span><strong data-i18n="stories.ygrTitle">Green Reels</strong></span>
+            </button>
+  </div>
+
   <div class="story-modal" id="storyModal" aria-hidden="true">
     <div class="story-backdrop" id="storyBackdrop"></div>
     <div class="story-stage" role="dialog" aria-modal="true" aria-label="Stories">
@@ -472,8 +513,8 @@
   </div>
 
   <script src="js/i18n-v2.js?v=20261201e"></script>
-  <script src="js/i18n-re.js?v=18"></script>
-  <script src="js/main-v2.js?v=20261201c"></script>
+  <script src="js/i18n-re.js?v=21"></script>
+  <script src="js/main-v2.js?v=20261210a"></script>
   <script src="js/realestate.js?v=12"></script>
 </body>
 </html>
