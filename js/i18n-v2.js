@@ -2,6 +2,16 @@
    USEED Portfolio — Translations (EN / AR)
    ============================================================ */
 window.I18N = {
+  /* Real-estate highlight */
+  "rex.h":     { en: "Real-estate <em>filming &amp; editing</em>", ar: "التصوير والمونتاج <em>العقاري</em>" },
+  "rex.p": { en: "Over the past two years I've worked in real estate as a videographer and editor with <strong>Zada Developments</strong>, <strong>Aqari Alyoum</strong> and <strong>Arqa Group</strong>, alongside my work as a video editor for YouTubers and content creators.", ar: "في آخر سنتين اشتغلت في المجال العقاري كمصوّر ومونتير مع <strong>Zada Developments</strong> و<strong>Aqari Alyoum</strong> و<strong>Arqa Group</strong>، بجانب شغلي كمونتير لصنّاع المحتوى واليوتيوبرز." },
+  "rex.years": { en: "Years of real-estate filming &amp; editing", ar: "سنتين خبرة في التصوير والمونتاج العقاري" },
+  "rex.with":  { en: "Worked with", ar: "اشتغلت مع" },
+  "rec.honorWatch": { en: "Watch the honouring", ar: "شوف فيديو التكريم" },
+  "rec.honorPlay":  { en: "Play the honouring video", ar: "شغّل فيديو التكريم" },
+  "rex.click": { en: "Click here", ar: "اضغط هنا" },
+  "rex.btn": { en: "View the real-estate portfolio", ar: "لمشاهدة البرتفوليو العقاري" },
+
   /* Navigation */
   "nav.home":       { en: "Home", ar: "الرئيسية" },
   "nav.about":      { en: "About", ar: "نبذة عني" },
@@ -16,7 +26,7 @@ window.I18N = {
   "nav.cta":        { en: "Let's Talk", ar: "يلا نتكلم" },
 
   /* Hero */
-  "hero.badge": { en: "Video editor · Producer · Content creator", ar: "مونتير · منتج · صانع محتوى" },
+  "hero.badge": { en: "Videographer · Video editor · Content creator", ar: "مصوّر · مونتير · صانع محتوى" },
   "hero.titleV2": { en: "One-man crew", ar: "فريق كامل في شخص واحد" },
   "hero.subV2": { en: "Videographer, photographer, video editor and content creator. I do all of it myself, start to finish.", ar: "مصوّر فيديو، مصوّر فوتوغرافي، مونتير، وصانع محتوى. بعمل كل ده بنفسي، من الأول للآخر." },
   "nav.services": { en: "Services", ar: "الخدمات" },
@@ -68,7 +78,7 @@ window.I18N = {
   "cred.sub":     { en: "Digital Content Creator Initiative · Arab Republic of Egypt",
                     ar: "مبادرة صانع المحتوى الرقمي · جمهورية مصر العربية" },
   "trust.label":  { en: "TRUSTED BY", ar: "ثقة بيهم" },
-  "trust.more":   { en: "26 brands & creators", ar: "26 براند وصانع محتوى" },
+  "trust.more": { en: "more brands & creators", ar: "براند وصانع محتوى كمان" },
 
   /* About */
   "about.title":  { en: "One person. Start to finish.", ar: "شخص واحد. من الأول للآخر." },
@@ -137,7 +147,7 @@ window.I18N = {
                       ar: "يوم التخرج — امتياز مع مرتبة الشرف" },
   "edu.degree":     { en: "BSc Computer Science &amp; Information Systems", ar: "بكالوريوس علوم الحاسب ونظم المعلومات" },
   "edu.school":     { en: "City of Culture &amp; Science", ar: "مدينة الثقافة والعلوم" },
-  "edu.degreeDesc": { en: "Graduated with Excellent Honors, 10th in my class. The technical side of how I work: logic, clean workflows, and knowing how the platforms run.", ar: "اتخرجت بامتياز مع مرتبة الشرف، والعاشر على دفعتي. ومن هنا الجانب التقني في شغلي: منطق، وشغل منظم، وفهم لإزاي المنصات بتشتغل." },
+  "edu.degreeDesc": { en: "Class of 2025, graduated with Excellent Honors. That is the foundation of the technical side of my work: I rely on logic, organization and understanding how platforms work, alongside my studies in artificial intelligence.", ar: "خريج دفعة 2025 بامتياز مع مرتبة الشرف، وده الأساس اللي بنى الجانب التقني في شغلي؛ بعتمد على المنطق، والتنظيم، وفهم طريقة شغل المنصات، بالإضافة لدراستي للذكاء الاصطناعي." },
   "edu.vlog1":      { en: "Graduation-project vlog", ar: "فلوق مناقشة مشروع التخرج" },
   "edu.vlog1s": { en: "The defence day, behind the scenes", ar: "كواليس يوم المناقشة" },
   "edu.vlog2s": { en: "Celebrating the class of 2025", ar: "احتفال دفعة 2025" },
@@ -367,7 +377,7 @@ window.I18N = {
   "shorts.t2": { en: "Water Bottle Challenge with Shamma 😂", ar: "تحدي قارورة الماء مع شما 😂" },
 
   /* Feedback */
-  "feedback.title":  { en: "In their words", ar: "قالوا عن شغلي" },
+  "feedback.title": { en: "Client feedback", ar: "فيدباك العملاء" },
   "feedback.desc":   { en: "Real reactions, shared with permission.", ar: "ردود فعل حقيقية، بموافقة أصحابها." },
   "fb.featured":     { en: "Featured", ar: "مميز" },
   "fb.feat.title":   { en: "Aboflah — live reaction to my edit", ar: "أبو فلة — ردّ فعل مباشر على مونتاجي" },

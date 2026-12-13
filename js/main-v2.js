@@ -155,16 +155,45 @@
   const vmodalClose = $("#vmodalClose");
   const vmodalBackdrop = $("#vmodalBackdrop");
 
+  /* Start YouTube by itself. If the browser blocks autoplay with sound, start it muted
+     (the viewer can unmute from the player). */
+  let ytApi = null;
+  function loadYtApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (!ytApi) ytApi = new Promise(resolve => {
+      window.onYouTubeIframeAPIReady = resolve;
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(s);
+    });
+    return ytApi;
+  }
+  function ensurePlaying(frame) {
+    if (!frame) return;
+    loadYtApi().then(() => {
+      if (!frame.isConnected) return;   // closed before the API arrived
+      new window.YT.Player(frame, { events: { onReady: e => {
+        e.target.playVideo();
+        setTimeout(() => {
+          if (!frame.isConnected) return;
+          const state = e.target.getPlayerState();
+          if (state !== 1 && state !== 3) { e.target.mute(); e.target.playVideo(); }
+        }, 1200);
+      } } });
+    });
+  }
+
   function openVideo(id, start) {
     if (!vmodal || !vmodalFrame || !id) return;
     const vbox = vmodal.querySelector(".vmodal-box"); if (vbox) vbox.classList.remove("is-vertical");
     vmodalFrame.innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
-      '?autoplay=1&rel=0' + (start ? '&start=' + parseInt(start, 10) : '') + '" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+      '?autoplay=1&playsinline=1&enablejsapi=1&rel=0' + (start ? '&start=' + parseInt(start, 10) : '') + '" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     vmodal.classList.add("open");
     vmodal.setAttribute("aria-hidden", "false");
     trapOpen(vmodal);
     lockScroll();
+    ensurePlaying(vmodalFrame.querySelector("iframe"));
   }
   function closeVideo() {
     if (!vmodal || !vmodal.classList.contains("open")) return;

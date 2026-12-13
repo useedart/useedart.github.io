@@ -4688,3 +4688,92 @@ html[dir="rtl"] #recognition .honor-grid.hs-more-start:not(.hs-more-end), html[d
   .v2-sec > .container { padding-top: 16px; }
   .v2-head { margin-bottom: 14px; }
 }
+
+/* ---------- Real-estate highlight (main page) ---------- */
+.rex { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 40px; align-items: center; padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--line); border-inline-start: 3px solid var(--red); border-radius: var(--r); background: var(--card); }
+.rex h2 { margin: 10px 0 6px; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; letter-spacing: -.02em; color: var(--white); }
+.rex h2 em { font-style: normal; color: var(--red); }
+html[lang="ar"] .rex h2 { line-height: 1.4; letter-spacing: 0; }
+.rex-copy p { max-width: 720px; font-size: 15px; line-height: 1.75; color: var(--muted); }
+.rex-copy p strong { color: var(--white); }
+.rex-num { display: flex; flex-direction: column; align-items: center; text-align: center; padding-inline: 12px; }
+.rex-num strong { font-size: clamp(56px, 5.5vw, 76px); line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--red); font-variant-numeric: tabular-nums; }
+.rex-num span { max-width: 180px; margin-top: 6px; font-size: 13.5px; font-weight: 600; line-height: 1.5; color: var(--white); }
+.rex-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.rex-label { font-size: 13px; font-weight: 600; color: var(--muted-2); }
+@media (max-width: 720px) {
+  .rex { grid-template-columns: 1fr; }
+}
+/* Client feedback heading */
+.v2-sub.fb-head h3 { display: inline-block; padding: 10px 24px; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.35; border: 2px solid var(--red); border-radius: var(--r); box-shadow: 5px 5px 0 rgba(235, 32, 39, .35); }
+/* Initiative card: photo opens the honouring video */
+.honor-play { position: relative; display: block; width: 100%; height: 100%; }
+.honor-play img { width: 100%; height: 100%; object-fit: cover; }
+.honor-play-ic { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: var(--red-fill); color: #fff; }
+/* no divider above the real-estate card */
+#real-estate.v2-sec > .container { border-top: 0; }
+/* construction-site backdrop behind the text */
+.rex { position: relative; isolation: isolate; overflow: hidden; }
+.rex::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../assets/img/work/rex-bg.webp") center 45% / cover no-repeat; opacity: .2; }
+.rex::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--card) 100%); opacity: .75; }
+html[data-theme="light"] .rex::before { opacity: .16; }
+.rex-cos { display: flex; flex-wrap: wrap; gap: 8px; }
+.rex-cos li { display: flex; align-items: center; gap: 8px; }
+.rex-cos img { width: 88px; height: 48px; border-radius: 9px; box-shadow: 0 0 0 1px var(--line); }
+.rex-cos b { margin-inline-end: 6px; font-size: 12.5px; color: var(--white); }
+.rex-btn { position: relative; overflow: hidden; display: flex; align-items: center; gap: 14px; margin-inline-start: auto; padding: 9px 10px; border-radius: 999px; color: #fff; background: linear-gradient(120deg, #ff3b42 0%, var(--red) 45%, #a80f15 100%); box-shadow: 0 12px 30px -10px rgba(235, 32, 39, .8), inset 0 1px 0 rgba(255, 255, 255, .25); transition: transform .25s var(--ease), box-shadow .25s; }
+.rex-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; transform: skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent); animation: rexShine 3.6s ease-in-out infinite; pointer-events: none; }
+.rex-btn:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -10px rgba(235, 32, 39, .95), inset 0 1px 0 rgba(255, 255, 255, .25); }
+.rex-btn-ic, .rex-btn-go { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; }
+.rex-btn-ic { background: rgba(0, 0, 0, .24); }
+.rex-btn-go { background: #fff; color: var(--red); transition: transform .25s var(--ease); }
+.rex-btn-txt { display: flex; flex-direction: column; text-align: start; line-height: 1.35; }
+.rex-btn-txt small { font-size: 12px; font-weight: 600; opacity: .85; }
+.rex-btn-txt strong { font-size: 17px; font-weight: 800; }
+.rex-btn:hover .rex-btn-go { transform: translateX(4px); }
+html[dir="rtl"] .rex-btn-go svg { transform: scaleX(-1); }
+html[dir="rtl"] .rex-btn:hover .rex-btn-go { transform: translateX(-4px); }
+@keyframes rexShine { 0%, 55% { left: -40%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .rex-btn::after { display: none; } }
+@media (max-width: 720px) {
+  .rex-cos { width: 100%; }
+  .rex-btn { width: 100%; margin-inline-start: 0; justify-content: space-between; }
+  .rex-btn-txt { text-align: center; }
+  .rex-btn-txt strong { font-size: 15px; }
+}
+/* company logos in their natural colours, each on its own tile */
+.hero-trust-logos img, .hero-trust-logos li:hover img, html[data-theme="light"] .hero-trust-logos img, html[data-theme="light"] .hero-trust-logos li:hover img, .brand-item img, html[data-theme="light"] .brand-item img { filter: none; opacity: 1; }
+.hero-trust-logos img { width: 70px; height: auto; max-width: 70px; max-height: none; border-radius: 7px; }
+.brand-item img { width: 118px; height: auto; max-width: 100%; max-height: none; border-radius: 14px; }
+.hero-trust-more { margin-inline: 0 !important; display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px dashed var(--red); border-radius: 999px; white-space: nowrap; }
+.hero-trust-more b { font-size: 16px; }
+
+.hero-trust-logos { flex: 0 1 auto; gap: 8px; }
+.hero-trust-logos li { height: 38px; }
+@media (max-width: 720px) { .hero-trust-logos { flex-wrap: wrap; overflow: visible; width: 100%; } }
+html[dir="rtl"] .hero-trust-more svg { transform: scaleX(-1); }
+/* logos: cut-outs that follow the theme */
+img.lg-l, html[data-theme="light"] img.lg-d { display: none !important; }
+html[data-theme="light"] img.lg-l { display: block !important; }
+.hero-trust-logos img, .brand-item img, .rex-cos img { border-radius: 0; box-shadow: none; background: transparent; }
+.credential-mark { background: transparent; padding: 0; }
+.credential-mark img, .credential-mark img.lg-l { border-radius: 0; }
+/* Reels / Long-form sub-headings: one size, just under the section titles */
+#work .reels-title, #work .work-sub-head { font-size: clamp(25px, 2.7vw, 33px); line-height: 1.35; font-weight: 700; color: var(--white); }
+/* feedback heading: same size, no box */
+.v2-sub.fb-head h3 { padding: 0; border: 0; box-shadow: none; }
+/* the hero stays dark in light mode, so it keeps the dark-background logos */
+html[data-theme="light"] .hero img.lg-d { display: block !important; }
+html[data-theme="light"] .hero img.lg-l { display: none !important; }
+.hero-trust-logos img[src*="freefire"] { width: 92px; max-width: 92px; }
+/* Education: own title, a bigger card, and the same hover motion as the service cards */
+.ab-edu-head { margin: 34px 0 16px; }
+.ab-edu { margin-top: 0; grid-template-columns: 310px minmax(0, 1fr) !important; border: 1px solid var(--line); transition: border-color .25s, transform .25s var(--ease); }
+.ab-edu:hover { border-color: rgba(235, 32, 39, .45); transform: translateY(-3px); }
+.ab-edu .edu-feature-copy { padding: 30px 30px; gap: 8px 26px; }
+.ab-edu .edu-feature-copy h3 { font-size: 21px; }
+.ab-edu .edu-feature-copy p { font-size: 15px; line-height: 1.75; }
+.ab-edu .edu-feature-copy .edu-org { font-size: 14.5px; }
+@media (max-width: 900px) { .ab-edu { grid-template-columns: minmax(0, 1fr) !important; } .ab-edu .edu-feature-copy { display: flex; flex-direction: column; padding: 20px; } .ab-edu .edu-feature-copy .series-card, .ab-edu .edu-feature-copy .vlog-grid { align-self: stretch; } }
+@media (prefers-reduced-motion: reduce) { .ab-edu:hover { transform: none; } }
+@media (min-width: 901px) { .ab-edu { min-height: 300px; } .ab-edu .edu-feature-copy h3 { font-size: 23px; } }
